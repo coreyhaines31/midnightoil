@@ -747,6 +747,9 @@ def render_demo():
     page = head(d["title"], d["description"], d["path"]).replace(
         '  <link rel="stylesheet" href="/site.css">\n',
         '  <link rel="stylesheet" href="/kit/popover.css">\n  <link rel="stylesheet" href="/site.css">\n', 1)
+    # The demo promises no telemetry: leave out the site's analytics and session recording.
+    page = re.sub(r'  <script [^>]*(tracerkit|getuserproof)[^>]*></script>\n', "", page)
+    assert "tracerkit" not in page and "getuserproof" not in page
     body = f'''{page}{DEFS}
 {nav()}  <main>
     <div class="wrap sub-hero">

@@ -192,7 +192,7 @@
     `<button type="button" class="ni" data-action="${action}"${sub ? ` aria-expanded="${expanded}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>`
     + `<span class="nico"></span><span class="nt">${esc(title)}</span><span class="nk">${sub ? `<span class="sa">${expanded ? "⌄" : "›"}</span>` : esc(key)}</span></button>`;
 
-  const submenu = (id, title, items, key) => {
+  const submenu = (id, title, items) => {
     const expanded = open === id;
     return ni(title, { action: `open:${id}`, sub: true, expanded })
       + (expanded ? `<div class="nsub" role="group" aria-label="${esc(title)}">${items}</div>` : "");
