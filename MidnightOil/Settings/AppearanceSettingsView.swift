@@ -21,7 +21,7 @@ struct AppearanceSettingsView: View {
 
             Section {
                 Picker(selection: $style) {
-                    Text("Oil burner").tag(StatusIcon.Style.burner.rawValue)
+                    Text("Oil lamp").tag(StatusIcon.Style.burner.rawValue)
                     Text("Custom images").tag(StatusIcon.Style.custom.rawValue)
                 } label: {
                     InfoLabel("Menu bar icon", info: Help.menuBarIcon)
