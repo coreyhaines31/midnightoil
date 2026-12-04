@@ -1,10 +1,10 @@
 import AppKit
 
-/// The menu bar image for each state: the 24-hour clock glyph, or the user's own images.
+/// The menu bar image for each state: the oil-burner glyph, or the user's own images.
 enum StatusIcon {
     enum Style: String, CaseIterable {
         /// Stored as "flame", the app's original icon, so existing settings and managed profiles keep working.
-        case clock = "flame"
+        case burner = "flame"
         case custom
     }
 
@@ -26,7 +26,7 @@ enum StatusIcon {
                 return custom
             }
         }
-        return ClockGlyph.image(awake: state == .active)
+        return BurnerGlyph.image(awake: state == .active)
     }
 
     static func customImageURL(for state: State) -> URL {
