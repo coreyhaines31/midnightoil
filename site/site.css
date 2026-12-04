@@ -429,3 +429,73 @@ div.openmenu { font-size: clamp(7px, .86vw, 13px); box-shadow: none; border-radi
 
 /* Nine siblings: three rows of three */
 @media (min-width: 881px) { #apps .bx-apps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* /demo: the menu panel, live in the page (demo.js) */
+.demo { padding-top: 8px; border-top: 0; }
+.demo [hidden] { display: none !important; }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.demo-stage { display: grid; gap: 0; }
+.demo-mbar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 30px; padding: 0 12px; border-radius: 12px 12px 0 0;
+  background: rgba(28,28,30,.92); color: #f2f2f3; font: 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+.demo-mbar-apple { margin-right: auto; width: 12px; height: 14px; background: #f2f2f3; border-radius: 50% 50% 45% 45%; opacity: .9; }
+.demo-mbar-item { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border: 0; border-radius: 5px; background: rgba(255,255,255,.2); color: inherit; font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+.demo-mbar-item[aria-expanded="false"] { background: none; }
+.demo-mbar-item svg { width: 16px; height: 16px; }
+.demo-mbar-item.idle svg { opacity: .55; }
+.demo-mbar-clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo-mount { border-radius: 0 0 12px 12px; min-height: 120px; align-content: start; }
+.demo .pop { margin: 0; }
+.demo .fas > svg { width: 100%; height: auto; display: block; }
+.demo .np.unlit i { background: #8c8e90; box-shadow: none; }
+.demo .ni { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: default; }
+.demo .ni:hover, .demo .ni:focus-visible { background: #2f63d3; color: #fff; outline: none; }
+.demo .ni[aria-expanded="true"] { background: rgba(255,255,255,.1); }
+.demo .ni .sa { display: inline-block; width: 12px; text-align: center; }
+.nsub { margin: 2px 0 4px 14px; padding-left: 6px; border-left: 1px solid rgba(255,255,255,.14); }
+.nsub hr { margin: 4px 10px; }
+.demo .tog { border: 0; padding: 0; cursor: pointer; }
+.demo .tog:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+.demo [data-drum].roll { animation: drum-roll .32s cubic-bezier(.2,.8,.3,1); }
+@keyframes drum-roll { from { transform: translateY(-26px); } to { transform: none; } }
+.demo-said { min-height: 3em; margin: 14px 2px 0; color: var(--bx-ink2); font-size: 15px; line-height: 1.5; }
+.demo-noscript { padding: 16px; color: #e6e7e8; }
+.demo-dialog { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.45); border-radius: inherit; z-index: 2; }
+.demo-dialog-box { width: min(300px, 100%); display: grid; gap: 10px; justify-items: center; text-align: center; padding: 20px 18px 16px; border-radius: 12px;
+  background: rgba(44,44,46,.98); color: #e6e7e8; box-shadow: 0 18px 40px rgba(0,0,0,.5), 0 0 0 .5px rgba(255,255,255,.15); font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+.demo-dialog-box b { font-size: 14px; }
+.demo-dialog-box p { margin: 0; font-size: 12px; color: #c6c7c8; }
+.demo-dialog-box div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 4px; }
+.demo-btn { border: 0; border-radius: 7px; padding: 8px 12px; font: 600 14px/1.2 var(--bx-body); cursor: pointer; background: var(--bx-field); color: var(--bx-ink); box-shadow: inset 0 0 0 1px var(--bx-rule); }
+.demo-btn:hover { filter: brightness(1.08); }
+.demo-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--bx-go), 0 0 0 1px var(--bx-go); }
+.demo-btn[aria-pressed="true"]::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--bx-go); box-shadow: 0 0 5px var(--bx-go); }
+.demo-dialog-box .demo-btn { background: #48484a; color: #f2f2f3; box-shadow: none; font: 13px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; padding: 6px 10px; }
+.demo-dialog-box .demo-btn.primary { background: #2f63d3; color: #fff; }
+.demo-side { display: grid; gap: 14px; }
+.demo-card { background: var(--bx-card); border: 1px solid var(--bx-rule); border-radius: 10px; padding: 20px 22px; }
+.demo-card h2 { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
+.demo-card p, .demo-card li { color: var(--bx-ink2); font-size: 15px; line-height: 1.5; margin: 0; }
+.demo-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.demo-card b { color: var(--bx-ink); font-weight: 600; }
+.demo-sim { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.demo-switch { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 600; cursor: pointer; }
+.demo-switch .tog { background: var(--bx-rule); }
+.demo-switch .tog.on { background: var(--bx-go); }
+.demo-caption { margin: 36px 0 0; max-width: 720px; color: var(--bx-muted); font-size: 15px; }
+.demo-get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; }
+.demo-brew { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.demo-brew button { flex: none; }
+.demo-brew code { font: 14px/1.4 var(--bx-mono); background: var(--bx-field); border: 1px solid var(--bx-rule); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; min-width: 0; }
+.demo-fine { margin-top: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 880px) {
+  .demo-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .demo-stage { max-width: 420px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 420px) {
+  .demo-mount { padding: 24px 10px; }
+  .demo-mbar-apple { display: none; }
+  .demo-get > .pill { width: 100%; justify-content: center; }
+  .demo-brew { width: 100%; }
+  .demo-brew code { flex: 1; }
+}
