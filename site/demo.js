@@ -362,7 +362,12 @@
         return;
       case "indefinite": start("indefinite"); say("Keeping your Mac awake until you end the session."); break;
       case "for": start("after", { end: now() + Number(arg) * MIN }); say(`Keeping your Mac awake for ${durationTitle(Number(arg))}.`); break;
-      case "until": start("until", { end: Number(arg) }); say(`Keeping your Mac awake until ${clock(Number(arg))}.`); break;
+      case "until":
+        // The choices were drawn when the submenu opened; one may have passed since.
+        if (Number(arg) <= now()) { render(); say("That time has passed. Pick another."); break; }
+        start("until", { end: Number(arg) });
+        say(`Keeping your Mac awake until ${clock(Number(arg))}.`);
+        break;
       case "app": start("app", { app: arg }); say(`Keeping your Mac awake while ${arg} is running. When it quits, the session ends.`); break;
       case "download": start("download"); say(`In the app you'd pick a file that's downloading. This sample one finishes in ${short(DOWNLOAD.length)} of demo time.`); break;
       case "extend":
