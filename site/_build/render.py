@@ -17,6 +17,7 @@ from guides import GUIDES, UPDATED  # noqa: E402
 from agents import AGENTS, UPDATED as AGENTS_UPDATED  # noqa: E402
 from cli import AGENT_LINE, ASKS, CLI, COMMANDS, COMPARE, OPTIONS, TERMINAL  # noqa: E402
 from teams import CHECKOUT, DOCS, LEGAL, SALES_OPEN, TEAMS  # noqa: E402
+from demo import BREW, DEFS, DEMO, SIDE, STAGE  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DOWNLOAD = "https://github.com/coreyhaines31/midnightoil/releases/latest"
@@ -740,6 +741,41 @@ def render_agent(a):
     write(path, body)
 
 
+def render_demo():
+    d = DEMO
+    page = head(d["title"], d["description"], d["path"]).replace(
+        '  <link rel="stylesheet" href="/site.css">\n',
+        '  <link rel="stylesheet" href="/kit/popover.css">\n  <link rel="stylesheet" href="/site.css">\n', 1)
+    body = f'''{page}{DEFS}
+{nav()}  <main>
+    <div class="wrap sub-hero">
+      <div class="eyebrow">{esc(d["eyebrow"])}</div>
+      <h1>{esc(d["h1"])}</h1>
+      <p class="lede">{esc(d["lede"])}</p>
+    </div>
+    <section class="tight demo">
+      <div class="wrap">
+        <div class="demo-grid">
+        {STAGE}
+        {SIDE}
+        </div>
+        <p class="demo-caption">{esc(d["caption"])}</p>
+        <div class="demo-get">
+          <a class="pill big" href="{DOWNLOAD}">{DOWNLOAD_ICON}Download free</a>
+          <div class="demo-brew"><code id="brew">{BREW}</code><button class="pill glass" type="button" data-copy="brew">Copy</button></div>
+        </div>
+        <p class="fineprint demo-fine">Or install with Homebrew. macOS 14 or later · Apple Silicon and Intel · Notarized by Apple</p>
+      </div>
+    </section>
+  </main>
+{footer()}{breadcrumb_schema([("Live demo", d["path"])])}
+{COPY_SCRIPT}  <script src="/demo.js" defer></script>
+</body>
+</html>
+'''
+    write(d["path"], body)
+
+
 def render_404():
     page = head("Page not found · Midnight Oil", "This page doesn't exist.", "/404").replace(
         "<head>\n", '<head>\n  <meta name="robots" content="noindex">\n', 1)
@@ -796,6 +832,7 @@ if __name__ == "__main__":
     render_guides_hub()
     render_404()
     render_cli()
+    render_demo()
     for a in AGENTS:
         render_agent(a)
     pages = render_sitemap()
