@@ -10,7 +10,7 @@ DEMO = {
     "lede": ("This is the Midnight Oil menu, rebuilt for the web. Start a session, extend it, end it, and flip the "
              "switches. Everything runs in this page with sample data, so nothing on your Mac changes."),
     "caption": ("A web demo with sample data. The triggers, apps and files are made up, and the session lives "
-                "only in this tab: nothing is saved or sent anywhere."),
+                "only in this tab. It never touches your Mac and saves nothing you do."),
 }
 
 BREW = "brew install --cask coreyhaines31/tap/midnightoil"
