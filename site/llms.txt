@@ -1,0 +1,36 @@
+# Midnight Oil
+
+> A free macOS menu bar app that keeps your Mac awake so AI coding agents (Claude Code, Codex, Cursor), builds, and downloads can finish: overnight, while you're away, or with the lid closed. macOS 14 or later, Apple Silicon and Intel. Source on GitHub. No account, no subscription, no telemetry.
+
+Install with Homebrew: `brew install --cask coreyhaines31/tap/midnightoil`, or download the latest release from https://github.com/coreyhaines31/midnightoil/releases/latest. The app includes a `midnightoil` command line tool that agents can run, for example `midnightoil run -- <command>` keeps the Mac awake until the command finishes.
+
+## Product
+
+- [Home](https://midnightoil.app/): what Midnight Oil does, features, FAQ
+- [Live demo](https://midnightoil.app/demo): an interactive web copy of the menu bar panel with sample data. Start, extend and end a session, watch the elapsed counter, and toggle "Allow display sleep" and "Stay awake with lid closed"
+- [For agents](https://midnightoil.app/cli): the `midnightoil` command line tool and how AI agents use it
+- [Teams](https://midnightoil.app/teams): Midnight Oil for Teams (MDM deploy, policies, fleet reports)
+
+## Agents
+
+- [Claude Code](https://midnightoil.app/agents/claude-code)
+- [Codex CLI](https://midnightoil.app/agents/codex)
+- [Cursor](https://midnightoil.app/agents/cursor)
+- [Gemini CLI](https://midnightoil.app/agents/gemini-cli)
+- [Aider](https://midnightoil.app/agents/aider)
+- [GitHub Copilot](https://midnightoil.app/agents/copilot)
+- [Cline](https://midnightoil.app/agents/cline)
+- [Ollama](https://midnightoil.app/agents/ollama)
+
+## Guides
+
+- [All guides](https://midnightoil.app/guides): how macOS sleep works and how to control it
+- [Run AI agents overnight](https://midnightoil.app/guides/run-ai-agents-overnight)
+- [Stop your Mac from sleeping](https://midnightoil.app/guides/stop-mac-from-sleeping)
+- [Clamshell mode](https://midnightoil.app/guides/clamshell-mode)
+
+## Optional
+
+- [Alternatives](https://midnightoil.app/alternatives): comparisons with Amphetamine, Caffeine, caffeinate, KeepingYouAwake and others
+- [Source code](https://github.com/coreyhaines31/midnightoil)
+- [Privacy](https://midnightoil.app/privacy)
