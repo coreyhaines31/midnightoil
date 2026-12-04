@@ -72,6 +72,14 @@ final class HelperClient {
     /// Returns whether the helper applied the change.
     func setSleepDisabled(_ disabled: Bool) async -> Bool {
         guard status == .installed else { return false }
+        if await request(disabled) { return true }
+        // A helper left running from before an update exits on the first call
+        // so launchd can start the new one; the retry reaches the new helper.
+        try? await Task.sleep(for: .seconds(1))
+        return await request(disabled)
+    }
+
+    private func request(_ disabled: Bool) async -> Bool {
         let connection = currentConnection()
         return await withCheckedContinuation { continuation in
             // @Sendable keeps these closures off the main actor: XPC calls them on
