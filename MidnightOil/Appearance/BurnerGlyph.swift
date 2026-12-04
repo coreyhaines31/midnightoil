@@ -2,7 +2,8 @@ import AppKit
 
 /// The oil-burner menu bar glyph, drawn from the same geometry as mac-app-kit's
 /// `Scripts/glyphs/glyphs.mjs` (18 pt grid, SVG coordinates with y down).
-/// Awake: the flame lit over the collar and the tank's sight glass. Idle: a bare wick instead of the flame.
+/// Awake: the flame lit over the collar and the tank's sight glass.
+/// Idle: the same flame, unlit (outline only), so both states keep one footprint.
 enum BurnerGlyph {
     static func image(awake: Bool) -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
@@ -16,19 +17,21 @@ enum BurnerGlyph {
 
     private static func draw(awake: Bool) {
         if awake {
-            flame(centerX: 9, top: 0.6, width: 4.6, height: 6.6).fill()
+            flame(centerX: 9, top: 0.1, width: 6.4, height: 7.4).fill()
         } else {
-            let wick = NSRect(x: 8.3, y: 4.6, width: 1.4, height: 2.6)
-            NSBezierPath(roundedRect: wick, xRadius: 0.5, yRadius: 0.5).fill()
+            let unlit = flame(centerX: 9, top: 0.8, width: 5.2, height: 6.4)
+            unlit.lineWidth = 1.2
+            unlit.lineJoinStyle = .round
+            unlit.stroke()
         }
-        NSBezierPath(roundedRect: NSRect(x: 6.2, y: 7.4, width: 5.6, height: 1.6), xRadius: 0.5, yRadius: 0.5).fill()
+        NSBezierPath(roundedRect: NSRect(x: 5.6, y: 7.7, width: 6.8, height: 1.6), xRadius: 0.5, yRadius: 0.5).fill()
 
-        let tankRect = NSRect(x: 3.75, y: 9.75, width: 10.5, height: 7.5)
+        let tankRect = NSRect(x: 2.25, y: 10.05, width: 13.5, height: 7.2)
         let tank = NSBezierPath(roundedRect: tankRect, xRadius: 1.8, yRadius: 1.8)
         tank.lineWidth = 1.5
         tank.stroke()
 
-        NSBezierPath(roundedRect: NSRect(x: 6.4, y: 13, width: 5.2, height: 2.4), xRadius: 0.4, yRadius: 0.4).fill()
+        NSBezierPath(roundedRect: NSRect(x: 4.8, y: 13.2, width: 8.4, height: 2.4), xRadius: 0.4, yRadius: 0.4).fill()
     }
 
     /// The family flame: the tip leans right and curls, and the left flank dips in, so it reads as fire.
