@@ -24,16 +24,13 @@ DEFS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
     <linearGradient id="drumShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
   </defs></svg>"""
 
-CLOCK_ICON = ('<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">'
-              '<circle cx="9" cy="9" r="7.6" stroke-width="1.5"/><path d="M14.6 9h1M9 14.6v1M3.4 9h-1" stroke-width="1.1"/>'
-              '<path d="M1.4 9A7.6 7.6 0 0 1 16.6 9ZM8.943 7.255 7.307 3.825A.7.7 0 0 0 6.043 4.427L7.679 7.857A.7.7 0 0 0 8.943 7.255Z" '
-              'fill="currentColor" fill-rule="evenodd" stroke="none"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/></svg>')
+LAMP_ICON = '<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="lamp-flame" d="M9.64 .6C9.09 2.05 11.39 3.24 11.3 5.22C11.25 6.54 10.24 7.2 9 7.2C7.67 7.2 6.7 6.41 6.7 5.09C6.7 3.9 7.44 3.37 7.8 2.58C8.08 3.37 8.36 3.77 8.72 3.9C8.26 2.45 9.09 1.26 9.64 .6Z"/><rect class="lamp-wick" x="8.3" y="4.6" width="1.4" height="2.6" rx=".5"/><rect x="6.2" y="7.4" width="5.6" height="1.6" rx=".5"/><rect x="3.75" y="9.75" width="10.5" height="7.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.4" y="13" width="5.2" height="2.4" rx=".4"/></svg>'
 
 # The panel itself is drawn by demo.js; without JavaScript the homepage's static panel says what it looks like.
 STAGE = f"""<div class="demo-stage" data-demo>
           <div class="demo-mbar">
             <span class="demo-mbar-apple" aria-hidden="true"></span>
-            <button type="button" class="demo-mbar-item" data-demo-icon aria-expanded="true" aria-controls="demo-panel">{CLOCK_ICON}<span data-demo-remaining></span><span class="sr">Midnight Oil menu</span></button>
+            <button type="button" class="demo-mbar-item" data-demo-icon aria-expanded="true" aria-controls="demo-panel">{LAMP_ICON}<span data-demo-remaining></span><span class="sr">Midnight Oil menu</span></button>
             <span class="demo-mbar-clock" data-demo-clock></span>
           </div>
           <div class="bx-mount demo-mount">

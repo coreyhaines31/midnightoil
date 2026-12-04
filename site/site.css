@@ -441,7 +441,8 @@ div.openmenu { font-size: clamp(7px, .86vw, 13px); box-shadow: none; border-radi
 .demo-mbar-item { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border: 0; border-radius: 5px; background: rgba(255,255,255,.2); color: inherit; font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
 .demo-mbar-item[aria-expanded="false"] { background: none; }
 .demo-mbar-item svg { width: 16px; height: 16px; }
-.demo-mbar-item.idle svg { opacity: .55; }
+.demo-mbar-item .lamp-wick, .demo-mbar-item.idle .lamp-flame { display: none; }
+.demo-mbar-item.idle .lamp-wick { display: inline; }
 .demo-mbar-clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .demo-mount { border-radius: 0 0 12px 12px; min-height: 120px; align-content: start; }
 .demo .pop { margin: 0; }
