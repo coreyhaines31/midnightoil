@@ -15,7 +15,7 @@ struct SessionToggleControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: ControlBridge.controlKind, provider: Provider()) { isAwake in
             ControlWidgetToggle("Midnight Oil", isOn: isAwake, action: SetSessionIntent()) { isOn in
-                Label(isOn ? "Keeping Awake" : "Off", systemImage: isOn ? "clock.fill" : "clock")
+                Label(isOn ? "Keeping Awake" : "Off", systemImage: isOn ? "flame.fill" : "flame")
             }
         }
         .displayName("Keep Mac Awake")

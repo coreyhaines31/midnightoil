@@ -56,7 +56,7 @@ enum Preferences {
             Key.lidAlarmSound: defaultLidAlarmSound,
             Key.triggersEnabled: true,
             Key.driveAliveEnabled: false,
-            Key.statusIconStyle: StatusIcon.Style.clock.rawValue,
+            Key.statusIconStyle: StatusIcon.Style.burner.rawValue,
             Key.customIconsAreTemplates: true,
             Key.driveAliveInterval: 10
         ])
@@ -94,7 +94,7 @@ enum Preferences {
     static var triggersEnabled: Bool { defaults.bool(forKey: Key.triggersEnabled) }
 
     static var statusIconStyle: StatusIcon.Style {
-        StatusIcon.Style(rawValue: defaults.string(forKey: Key.statusIconStyle) ?? "") ?? .clock
+        StatusIcon.Style(rawValue: defaults.string(forKey: Key.statusIconStyle) ?? "") ?? .burner
     }
 
     static var customIconsAreTemplates: Bool { defaults.bool(forKey: Key.customIconsAreTemplates) }
