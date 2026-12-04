@@ -11,7 +11,7 @@ final class HelperClient {
         case installed
     }
 
-    private static let logger = Logger(subsystem: "app.midnightoil.MidnightOil", category: "Helper")
+    private nonisolated static let logger = Logger(subsystem: "app.midnightoil.MidnightOil", category: "Helper")
     private let service = SMAppService.daemon(plistName: HelperConstants.plistName)
     private var connection: NSXPCConnection?
     /// Called when the helper restarts mid-connection. It restores sleep on
@@ -74,7 +74,9 @@ final class HelperClient {
         guard status == .installed else { return false }
         let connection = currentConnection()
         return await withCheckedContinuation { continuation in
-            let proxy = connection.remoteObjectProxyWithErrorHandler { error in
+            // @Sendable keeps these closures off the main actor: XPC calls them on
+            // its own queue, and Swift 6 traps if they claim main-actor isolation.
+            let proxy = connection.remoteObjectProxyWithErrorHandler { @Sendable error in
                 Self.logger.error("Helper call failed: \(error.localizedDescription, privacy: .public)")
                 continuation.resume(returning: false)
             }
@@ -82,7 +84,7 @@ final class HelperClient {
                 continuation.resume(returning: false)
                 return
             }
-            helper.setSleepDisabled(disabled) { applied in
+            helper.setSleepDisabled(disabled) { @Sendable applied in
                 continuation.resume(returning: applied)
             }
         }
@@ -95,10 +97,10 @@ final class HelperClient {
         let connection = NSXPCConnection(machServiceName: HelperConstants.machServiceName, options: .privileged)
         connection.remoteObjectInterface = NSXPCInterface(with: HelperProtocol.self)
         connection.setCodeSigningRequirement(HelperConstants.helperRequirement)
-        connection.invalidationHandler = { [weak self] in
+        connection.invalidationHandler = { @Sendable [weak self] in
             Task { @MainActor in self?.connection = nil }
         }
-        connection.interruptionHandler = { [weak self] in
+        connection.interruptionHandler = { @Sendable [weak self] in
             Task { @MainActor in self?.onHelperRestarted?() }
         }
         connection.resume()
