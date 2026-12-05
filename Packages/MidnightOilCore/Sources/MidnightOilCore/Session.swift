@@ -31,13 +31,14 @@ public enum SessionEnd: Equatable, Sendable {
     case until(Date)
     case whileAppRunning(WatchedApp)
     case whileDownloading(URL)
+    case battery(BatteryTarget)
     /// Ends once every one of these processes has exited.
     case whileProcessesRunning([WatchedProcess])
 
     /// Nil when the session ends on an event rather than at a time.
     public func endDate(from start: Date) -> Date? {
         switch self {
-        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning: nil
+        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning, .battery: nil
         case .after(let interval): start.addingTimeInterval(interval)
         case .until(let date): date
         }
@@ -98,7 +99,7 @@ public struct Session: Equatable, Sendable {
     public func extended(by interval: TimeInterval) -> Session {
         let newEnd: SessionEnd
         switch end {
-        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning: return self
+        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning, .battery: return self
         case .after(let duration): newEnd = .after(duration + interval)
         case .until(let date): newEnd = .until(date.addingTimeInterval(interval))
         }

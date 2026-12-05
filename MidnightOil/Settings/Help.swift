@@ -296,6 +296,7 @@ enum Help {
         static let indefinitely = "Stay awake until you end the session."
         static let forDuration = "Stay awake for a set time, then sleep normally."
         static let until = "Stay awake until a time of day, like 7 AM."
+        static let untilBattery = "Stay awake until your battery falls or charges to a percentage. Low-battery protection still applies."
         static let otherTime = "Pick any date and time."
         static let whileApp = "Stay awake until the app you pick quits. Pick the one running your agent."
         static let whileDownloading = "Stay awake until a download finishes. You'll pick the file that's downloading."
