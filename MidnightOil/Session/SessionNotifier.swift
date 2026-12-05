@@ -68,8 +68,8 @@ enum SessionNotifier {
             "Your “\(name)” schedule paused because “\(condition)” stopped holding. It picks up again when it does."
         case .policyLimit(let limit):
             "Your organization limits sessions to \(RemainingTime.short(limit)), so your Mac can sleep again."
-        case .lowBattery(let floor):
-            "Your battery dropped below \(floor)%, so your Mac can sleep again."
+        case .lowBattery(let percent), .batteryTargetReached(let percent):
+            "Your battery reached the \(percent)% stop level, so your Mac can sleep again."
         }
     }
 }

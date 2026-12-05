@@ -231,6 +231,7 @@ private struct SessionRow: View {
         case .downloadFinished: "arrow.down.circle"
         case .commandFinished: "terminal"
         case .lowBattery: "battery.25percent"
+        case .batteryTargetReached: "battery.100percent"
         case .unplugged: "powerplug"
         case .triggerEnded: "bolt.slash"
         case .scheduleEnded: "calendar"

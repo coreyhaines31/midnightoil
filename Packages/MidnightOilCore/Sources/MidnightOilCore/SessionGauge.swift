@@ -16,7 +16,7 @@ public enum SessionGauge: Equatable, Sendable {
         switch session.end {
         case .until: return .clock
         case .after: return .countdown
-        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning:
+        case .indefinite, .whileAppRunning, .whileDownloading, .whileProcessesRunning, .battery:
             return hasPolicyCutoff ? .countdown : .reels
         }
     }

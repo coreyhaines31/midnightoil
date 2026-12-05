@@ -86,6 +86,8 @@ final class SessionCardModel {
             return names.count == 1 ? "While “\(names[0])” runs" : "While \(names.count) commands run"
         case .indefinite:
             return "Until you end it"
+        case .battery(let target):
+            return target.summary
         case .after, .until:
             guard let endDate = session.endDate, let remaining = session.remaining(at: .now) else { return "" }
             return "\(RemainingTime.detailed(remaining)) left · until \(clockTime(endDate))"
@@ -99,6 +101,7 @@ final class SessionCardModel {
         case .whileProcessesRunning(let processes):
             processes.count == 1 ? "While a command runs" : "While commands run"
         case .indefinite: "Until you end it"
+        case .battery(let target): target.summary
         case .after, .until: session.endDate.map { "Until \(clockTime($0))" } ?? ""
         }
     }
