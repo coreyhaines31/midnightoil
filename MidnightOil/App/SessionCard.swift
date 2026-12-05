@@ -138,17 +138,13 @@ struct SessionCardView: View {
             MenuCard(accent: PanelAccent.midnightOil, appearance: .dark) {
                 Fascia(
                     nameplate: "Awake",
-                    timestamp: "Since \(SessionCardModel.clockTime(model.start))",
-                    detail: model.endSummary,
-                    label: "Session"
+                    timestamp: "Since \(SessionCardModel.clockTime(model.start))"
                 ) {
                     gauge(at: context.date)
                 }
                 Verdict(
-                    "Keeping your Mac awake",
-                    message: message,
-                    status: .go,
-                    statusLabel: "Keeping awake"
+                    model.endSummary,
+                    message: model.triggerLine
                 )
                 .monospacedDigit()
                 Row("Allow display sleep", subtitle: displaySleepSubtitle, options: displaySleepLocked ? .dimmed : []) {
@@ -180,11 +176,6 @@ struct SessionCardView: View {
                 Spacer().frame(height: 6)
             }
         }
-    }
-
-    private var message: String {
-        guard let triggerLine = model.triggerLine else { return model.detail + "." }
-        return "\(model.detail). \(triggerLine)."
     }
 
     @ViewBuilder
@@ -232,21 +223,19 @@ struct LastSessionView: View {
     var body: some View {
         MenuCard(accent: PanelAccent.midnightOil, appearance: .dark) {
             Fascia(
-                nameplate: "Awake",
+                nameplate: "Last session",
                 timestamp: "Ended \(SessionCardModel.clockTime(record.end))",
-                detail: "\(RemainingTime.short(record.away)) away",
-                label: "Last session",
                 isLit: false
             ) {
                 // At rest: the reels stopped on the last session's length, the face unlit.
                 ReelGauge(
                     elapsed: record.awake,
                     isRunning: false,
-                    caption: "STOPPED",
+                    caption: "AWAKE TIME",
                     accessibilityValue: accessibilityValue
                 )
             }
-            Verdict("While you were away", message: "\(summary). \(ending).", status: .off, statusLabel: "Idle")
+            Verdict("While you were away", message: "\(summary). \(ending).")
         }
     }
 
@@ -255,13 +244,11 @@ struct LastSessionView: View {
     }
 
     private var summary: String {
-        "Kept working \(RemainingTime.short(record.away)) of a \(RemainingTime.short(record.awake)) session"
+        "Kept working for \(RemainingTime.short(record.away))"
     }
 
     private var ending: String {
-        let time = SessionCardModel.clockTime(record.end)
-        guard let cause = record.endCause else { return "Ended \(time)" }
-        return "Ended \(time)\u{00A0}· \(cause.label)"
+        record.endCause?.label ?? "Session ended"
     }
 
     /// The last session worth recapping: recent, and mostly unattended.
