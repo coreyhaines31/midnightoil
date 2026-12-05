@@ -8,6 +8,7 @@ public enum SessionEndCause: String, Codable, Sendable, CaseIterable {
     case downloadFinished
     case commandFinished
     case lowBattery
+    case batteryTargetReached
     case unplugged
     case triggerEnded
     case scheduleEnded
@@ -31,6 +32,7 @@ public enum SessionEndCause: String, Codable, Sendable, CaseIterable {
         case .downloadFinished: "Download finished"
         case .commandFinished: "Command finished"
         case .lowBattery: "Battery got low"
+        case .batteryTargetReached: "Battery target reached"
         case .unplugged: "Unplugged"
         case .triggerEnded: "Trigger stopped matching"
         case .scheduleEnded: "Schedule ended"

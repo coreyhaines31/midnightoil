@@ -15,6 +15,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private let sessions: SessionController
     private let updater: Updater
     private let customEndWindow = CustomEndWindow()
+    private let customBatteryWindow = CustomBatteryWindow()
     private let settingsWindow: SettingsWindow
     private let schedules: ScheduleStore
     private let card = SessionCardModel()
@@ -106,6 +107,10 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         }
         menu.addItem(submenuItem("Keep Awake For", items: durationItems()).withToolTip(Help.Menu.forDuration))
         menu.addItem(submenuItem("Keep Awake Until", items: untilItems()).withToolTip(Help.Menu.until))
+        if let percent = PowerSourceReader.current().batteryPercent {
+            menu.addItem(submenuItem("Keep Awake Until Battery", items: batteryItems(currentPercent: percent))
+                .withToolTip(Help.Menu.untilBattery))
+        }
         menu.addItem(submenuItem("While App Is Running", items: runningAppItems()).withToolTip(Help.Menu.whileApp))
         menu.addItem(ClosureMenuItem("While File Is Downloading…", keyEquivalent: "f") { [weak self] in
             DownloadPicker.choose { file in self?.sessions.start(.whileDownloading(file)) }
@@ -233,6 +238,25 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             }
             return item
         }
+    }
+
+    private func batteryItems(currentPercent: Int) -> [NSMenuItem] {
+        let current = NSMenuItem(title: "Battery now: \(currentPercent)%", action: nil, keyEquivalent: "")
+        current.isEnabled = false
+        var items: [NSMenuItem] = [current, .separator()]
+        items += [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].compactMap { percent in
+            guard let target = BatteryTarget(percent: percent, currentPercent: currentPercent) else { return nil }
+            return startItem(target.menuTitle, end: .battery(target)).withToolTip(Help.Menu.untilBattery)
+        }
+        items.append(.separator())
+        items.append(ClosureMenuItem("Other Percentage…") { [weak self] in
+            guard let self, let percent = PowerSourceReader.current().batteryPercent else { return }
+            customBatteryWindow.show(
+                currentPercent: percent,
+                batteryFloor: sessions.policy().batteryFloor(user: Preferences.batteryFloorPercent)
+            ) { [weak self] target in self?.sessions.start(.battery(target)) }
+        })
+        return items
     }
 
     private func startItem(_ title: String, end: SessionEnd, keyEquivalent: String = "") -> NSMenuItem {

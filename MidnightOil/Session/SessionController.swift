@@ -5,6 +5,7 @@ enum SessionEndReason {
     case user
     case timeUp
     case lowBattery(floor: Int)
+    case batteryTargetReached(percent: Int)
     case appQuit(String)
     case downloadFinished(String)
     case commandFinished(String)
@@ -23,6 +24,7 @@ enum SessionEndReason {
         case .user: .you
         case .timeUp: .timeUp
         case .lowBattery: .lowBattery
+        case .batteryTargetReached: .batteryTargetReached
         case .appQuit: .appQuit
         case .downloadFinished: .downloadFinished
         case .commandFinished: .commandFinished
@@ -288,6 +290,9 @@ final class SessionController {
         if let floor, BatteryGuard.shouldEndSession(power: power, floorPercent: floor) {
             return .lowBattery(floor: floor)
         }
+        if case .battery(let target) = session.end, target.isReached(power: power) {
+            return .batteryTargetReached(percent: target.percent)
+        }
         return nil
     }
 }
@@ -334,6 +339,7 @@ extension SessionController {
         case .whileAppRunning(let app): subject = app.name
         case .whileDownloading(let file): subject = DownloadProgress.displayName(for: file)
         case .whileProcessesRunning(let processes): subject = processes.map(\.name).joined(separator: ", ")
+        case .battery(let target): subject = target.summary
         case .indefinite, .after, .until: break
         }
         let record = SessionRecord(
