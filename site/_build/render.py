@@ -20,7 +20,7 @@ from teams import CHECKOUT, DOCS, LEGAL, SALES_OPEN, TEAMS  # noqa: E402
 from demo import BREW, DEFS, DEMO, SIDE, STAGE  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-DOWNLOAD = "https://github.com/coreyhaines31/midnightoil/releases/latest"
+DOWNLOAD = "/download"  # site/api/download.js redirects to the newest disk image
 REPO = "https://github.com/coreyhaines31/midnightoil"
 
 DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" '
@@ -32,7 +32,7 @@ GITHUB_ICON = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                '.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 '
                '.21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>')
 # The two main calls to action, everywhere a page offers the download.
-CTAS = (f'<a class="pill big" href="https://github.com/coreyhaines31/midnightoil/releases/latest">{DOWNLOAD_ICON}Download free</a>\n'
+CTAS = (f'<a class="pill big" href="{DOWNLOAD}">{DOWNLOAD_ICON}Download free</a>\n'
         f'        <a class="pill big glass" href="https://github.com/coreyhaines31/midnightoil">{GITHUB_ICON}View source code</a>')
 
 # Self-hosted Barlow from mac-app-kit site-kit/sections/fonts.html. font-display: optional keeps the layout still.
