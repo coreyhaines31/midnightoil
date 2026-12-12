@@ -184,11 +184,17 @@ def footer_family():
 '''
 
 
+def footer_maker():
+    """Links back to Corey's site and the rest of his projects."""
+    return ('      <nav class="footer-alts" aria-label="Built by Corey Haines"><a class="label" href="https://corey.co/">Built by Corey Haines</a>'
+            '<a href="https://corey.co/projects#mac-apps">More of my projects</a></nav>\n')
+
+
 def footer():
     return f'''  <footer>
 {footer_family()}    <div class="wrap foot">
-{footer_agents()}{footer_guides()}{footer_alternatives()}      <span>© 2026 Corey Haines. <a href="{REPO}/blob/main/LICENSE">FSL-1.1-MIT License</a>.</span>
-      <span><a href="{REPO}">GitHub</a> &nbsp;·&nbsp; <a href="{REPO}/releases">Releases</a> &nbsp;·&nbsp; <a href="{REPO}/issues">Issues</a> &nbsp;·&nbsp; <a href="/cli">For agents</a> &nbsp;·&nbsp; <a href="/teams">Teams</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
+{footer_agents()}{footer_guides()}{footer_alternatives()}{footer_maker()}      <span>© 2026 Corey Haines. <a href="{REPO}/blob/main/LICENSE">FSL-1.1-MIT License</a>.</span>
+      <span><a href="{REPO}">GitHub</a> &nbsp;·&nbsp; <a href="{REPO}/releases">Releases</a> &nbsp;·&nbsp; <a href="{REPO}/issues">Issues</a> &nbsp;·&nbsp; <a href="/cli">For agents</a> &nbsp;·&nbsp; <a href="/teams">Teams</a> &nbsp;·&nbsp; <a href="/about">About</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
     </div>
   </footer>
 '''
