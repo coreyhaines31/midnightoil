@@ -18,6 +18,7 @@ from agents import AGENTS, UPDATED as AGENTS_UPDATED  # noqa: E402
 from cli import AGENT_LINE, ASKS, CLI, COMMANDS, COMPARE, OPTIONS, TERMINAL  # noqa: E402
 from teams import CHECKOUT, DOCS, LEGAL, SALES_OPEN, TEAMS  # noqa: E402
 from demo import BREW, DEFS, DEMO, SIDE, STAGE  # noqa: E402
+from about import ABOUT  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DOWNLOAD = "https://github.com/coreyhaines31/midnightoil/releases/latest"
@@ -184,11 +185,17 @@ def footer_family():
 '''
 
 
+def footer_maker():
+    """Links back to Corey's site and the rest of his projects."""
+    return ('      <nav class="footer-alts" aria-label="Built by Corey Haines"><a class="label" href="https://corey.co/">Built by Corey Haines</a>'
+            '<a href="https://corey.co/projects#mac-apps">More of my projects</a></nav>\n')
+
+
 def footer():
     return f'''  <footer>
 {footer_family()}    <div class="wrap foot">
-{footer_agents()}{footer_guides()}{footer_alternatives()}      <span>© 2026 Corey Haines. <a href="{REPO}/blob/main/LICENSE">FSL-1.1-MIT License</a>.</span>
-      <span><a href="{REPO}">GitHub</a> &nbsp;·&nbsp; <a href="{REPO}/releases">Releases</a> &nbsp;·&nbsp; <a href="{REPO}/issues">Issues</a> &nbsp;·&nbsp; <a href="/cli">For agents</a> &nbsp;·&nbsp; <a href="/teams">Teams</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
+{footer_agents()}{footer_guides()}{footer_alternatives()}{footer_maker()}      <span>© 2026 Corey Haines. <a href="{REPO}/blob/main/LICENSE">FSL-1.1-MIT License</a>.</span>
+      <span><a href="{REPO}">GitHub</a> &nbsp;·&nbsp; <a href="{REPO}/releases">Releases</a> &nbsp;·&nbsp; <a href="{REPO}/issues">Issues</a> &nbsp;·&nbsp; <a href="/cli">For agents</a> &nbsp;·&nbsp; <a href="/teams">Teams</a> &nbsp;·&nbsp; <a href="/about">About</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
     </div>
   </footer>
 '''
@@ -320,7 +327,7 @@ def article_schema(g, path):
     data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": g["h1"],
             "description": g["description"], "url": f"https://midnightoil.app{path}",
             "dateModified": g.get("updated", UPDATED), "image": "https://midnightoil.app/images/og.png",
-            "author": {"@type": "Person", "name": "Corey Haines", "url": "https://corey.co"},
+            "author": {"@type": "Person", "@id": "https://corey.co/#person", "name": "Corey Haines", "url": "https://corey.co"},
             "publisher": {"@type": "Organization", "name": "Midnight Oil", "url": "https://midnightoil.app/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>'
 
@@ -828,6 +835,7 @@ if __name__ == "__main__":
         render_doc(d, d["eyebrow"])
     for d in LEGAL:
         render_doc(d)
+    render_doc(ABOUT)
     for g in GUIDES:
         render_guide(g)
     render_guides_hub()
