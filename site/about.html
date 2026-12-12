@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Midnight Oil and Corey Haines</title>
+  <meta name="description" content="Why Corey Haines built Midnight Oil, the free Mac app that keeps your Mac awake while AI agents work, and the other free Mac apps he makes.">
+  <link rel="canonical" href="https://midnightoil.app/about">
+  <meta property="og:title" content="About Midnight Oil and Corey Haines">
+  <meta property="og:description" content="Why Corey Haines built Midnight Oil, the free Mac app that keeps your Mac awake while AI agents work, and the other free Mac apps he makes.">
+  <meta property="og:image" content="https://midnightoil.app/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://midnightoil.app/about">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-300.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: optional; src: url(/fonts/barlow-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face {font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: optional; src: url(/fonts/barlow-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face {font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: optional; src: url(/fonts/barlow-600.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face {font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 300; font-display: optional; src: url(/fonts/barlow-semi-condensed-300.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face {font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: optional; src: url(/fonts/barlow-semi-condensed-600.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face {font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: optional; src: url(/fonts/barlow-semi-condensed-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  </style>
+  <link rel="stylesheet" href="/kit/brushed.css">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .sub-hero { padding-top: 40px; padding-bottom: 60px; }
+    .sub-hero .eyebrow { display: inline-flex; gap: 10px; align-items: center; font: 600 12px/1.3 var(--bx-display-caps); letter-spacing: .26em; text-transform: uppercase; background: var(--bx-plate); color: var(--bx-plate-ink); padding: 7px 12px 7px 10px; border-radius: 2px; margin-bottom: 18px; }
+    .sub-hero .eyebrow::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--bx-accent); box-shadow: 0 0 6px var(--bx-accent); }
+    .sub-hero h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 600; line-height: 1; max-width: 900px; }
+    .sub-hero h1 code { font: inherit; background: none; padding: 0; font-family: var(--bx-mono); font-size: .84em; font-weight: 600; }
+    .sub-hero .lede { font-size: 19px; color: var(--bx-ink2); max-width: 720px; margin: 18px 0 0; line-height: 1.5; }
+    .sub-hero .lede a, .sub-hero .actions > a:not(.pill) { color: var(--bx-ink); }
+    .sub-hero .actions { display: flex; align-items: center; gap: 10px 14px; margin-top: 26px; flex-wrap: wrap; }
+    .tldr { background: var(--bx-card); border: 1px solid var(--bx-rule); border-radius: 10px; padding: 22px 24px; margin: 36px 0 0; max-width: 900px; }
+    .tldr h2 { font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted); margin-bottom: 10px; }
+    .tldr p { margin: 0; font-size: 18px; line-height: 1.55; }
+    .prose { max-width: 760px; }
+    .prose h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 16px; }
+    .prose h3 { font-size: 23px; font-weight: 600; margin: 32px 0 8px; }
+    .prose p, .prose li { color: var(--bx-ink2); font-size: 17px; line-height: 1.65; }
+    .prose a { color: var(--bx-ink); }
+    .prose p strong { color: var(--bx-ink); font-weight: 600; }
+    .prose ul { padding-left: 20px; margin: 0 0 8px; }
+    .prose li { margin-bottom: 6px; }
+    .prose h2 code { font-size: .86em; background: none; border: 0; padding: 0; }
+    .compare.cmds:not(.asks) td:first-child { white-space: nowrap; }
+    .compare.cmds td:last-child code { white-space: nowrap; }
+    .agent-head code { font-size: 12px; padding: 1px 5px; }
+    .prose code, .compare code { font: 15px var(--bx-mono); background: var(--bx-field); border: 1px solid var(--bx-rule); padding: 1px 6px; border-radius: 4px; }
+    .prose pre { background: var(--term); color: var(--term-ink); border-radius: 6px; padding: 16px 18px; overflow-x: auto; font: 14px/1.6 var(--bx-mono); box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+    .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+    .prose blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--bx-plate); background: var(--bx-card); border-radius: 0 6px 6px 0; }
+    .prose blockquote p { margin: 0; font-size: 16px; }
+    .prose blockquote cite { display: block; margin-top: 6px; font-size: 13px; color: var(--bx-muted); font-style: normal; }
+    .prose blockquote cite a { color: var(--bx-muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+    .two > div { background: var(--bx-card); border: 1px solid var(--bx-rule); border-radius: 10px; padding: 22px; }
+    .two h3 { margin: 0 0 10px; font-size: 21px; }
+    .two ul { margin: 0; padding-left: 18px; }
+    .two li { font-size: 15px; margin-bottom: 6px; }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 18px; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 2px; background: var(--bx-plate); color: var(--bx-plate-ink); font: 600 14px/1 var(--bx-display); display: grid; place-items: center; }
+    .steps li b { color: var(--bx-ink); display: block; margin-bottom: 2px; }
+    .glance { max-width: 760px; margin: 0 0 44px; }
+    .glance .compare td:first-child { font-weight: 500; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+    .related a { display: block; background: var(--bx-card); border: 1px solid var(--bx-rule); border-radius: 10px; padding: 18px 20px; text-decoration: none; }
+    .related a:hover { border-color: var(--bx-ink2); }
+    .related b { display: block; margin-bottom: 4px; font: 600 19px/1.25 var(--bx-display); }
+    .related span { color: var(--bx-ink2); font-size: 14.5px; }
+    section.tight { padding: 64px 0; }
+    @media (max-width: 720px) {
+      .compare.cmds, .compare.cmds tbody, .compare.cmds tr, .compare.cmds td { display: block; width: auto; min-width: 0; }
+      .compare.cmds thead { display: none; }
+      .compare.cmds td { padding: 0; border: 0; }
+      .compare.cmds tr { padding: 14px 0; border-bottom: 1px solid var(--bx-rule); }
+      .compare.cmds td:first-child { white-space: normal; margin-bottom: 6px; }
+      .compare.cmds code { font-size: 13.5px; }
+      .two { grid-template-columns: 1fr; } .sub-hero { padding-top: 28px; }
+      .sub-hero .actions:has(.glass) { flex-direction: column; align-items: stretch; max-width: 340px; }
+      .sub-hero .actions .pill { justify-content: center; }
+    }
+  </style>
+  <script async src="https://tracerkit.com/t.js" data-key="tk__vMOLefQSrM_pLCt"></script>
+  <script src="https://ingest.getuserproof.com/sdk.js" data-site="f47d3267-ab67-4aae-8dee-7c160e0f05f1" defer></script>
+</head>
+<body class="bx">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bx-hero">
+    <div class="wrap bx-nav">
+      <a class="bx-brand" href="/"><img src="/images/icon-96.webp" alt="" width="32" height="32">Midnight Oil</a>
+      <nav>
+        <a href="/#features">Features</a>
+        <a href="/demo">Live demo</a>
+        <a href="/cli">For agents</a>
+        <a href="/guides">Guides</a>
+        <a href="/teams">Teams</a>
+        <a href="/#faq">FAQ</a>
+        <a href="https://github.com/coreyhaines31/midnightoil">GitHub</a>
+        <a class="pill" href="https://github.com/coreyhaines31/midnightoil/releases/latest">Download</a>
+      </nav>
+    </div>
+    <div class="wrap sub-hero">
+      
+      <h1>About Midnight Oil</h1>
+      <p class="lede">A free Mac app that keeps your Mac awake so your AI agents, builds, and downloads can finish.</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="tight">
+      <div class="wrap"><div class="prose">
+
+        <h2>Who makes it</h2>
+        <p>I'm Corey Haines. I run Conversion Factory, a marketing agency for B2B SaaS companies, and I write Swipe Files, a newsletter where I break down real-world marketing strategies. I build software products on the side because I can't help myself, and I make small Mac apps for problems I keep running into myself.</p>
+        <p>You can read more about me at <a href="https://corey.co/">corey.co</a> and see everything I've made at <a href="https://corey.co/projects">corey.co/projects</a>.</p>
+        <h2>Why I built Midnight Oil</h2>
+        <p>I run coding agents all day and let them keep going overnight. My Mac kept falling asleep on them, and Amphetamine, the app everyone used for this, hasn't been updated since 2023. So I built the replacement I wanted, and made it free. The <a href="https://github.com/coreyhaines31/midnightoil">source is on GitHub</a>.</p>
+        <h2>The name</h2>
+        <!-- TODO(Corey): meaning of the name Midnight Oil. Not stated in the repo, site copy, or vault. -->
+        <p>TODO(Corey): meaning of the name Midnight Oil</p>
+        <h2>More free Mac apps</h2>
+        <p>Midnight Oil is one of a few small, free Mac apps I make. These go well with it:</p>
+        <ul>
+          <li><a href="https://fuelgauge.app/">Fuel Gauge</a>: know if you'll make it to your Claude and Codex limit reset.</li>
+          <li><a href="https://killcord.app/">Kill Cord</a>: see your API spend before the bill does.</li>
+          <li><a href="https://diskforecast.com/">Disk Forecast</a>: know before your Mac runs out of space.</li>
+          <li><a href="https://spareformac.com/">Spare</a>: see what's using your Mac.</li>
+        </ul>
+
+      </div></div>
+    </section>
+  </main>
+  <footer>
+    <section class="bx-family" aria-label="More free Mac apps">
+      <div class="wrap">
+        <a class="bx-eyebrow" href="https://github.com/coreyhaines31">More free Mac apps</a>
+        <ul><li><a href="https://fuelgauge.app" title="Know if you&#x27;ll make it to reset"><img src="/images/family/fuel.webp" alt="" width="56" height="56">Fuel Gauge</a></li><li><a href="https://spareformac.com" title="See what&#x27;s using your Mac"><img src="/images/family/spare.webp" alt="" width="56" height="56">Spare</a></li><li><a href="https://diskforecast.com" title="Know before your Mac runs out of space"><img src="/images/family/disk.webp" alt="" width="56" height="56">Disk Forecast</a></li><li><a href="https://midnightoil.app" title="Keep your Mac awake while your AI agents work" aria-current="page"><img src="/images/family/oil.webp" alt="" width="56" height="56">Midnight Oil</a></li><li><a href="https://wifiorisp.com" title="Is slow internet your Wi-Fi or your ISP?"><img src="/images/family/wifi.webp" alt="" width="56" height="56">WiFi or ISP</a></li><li><a href="https://greenroomformac.com" title="Check your camera, mic, and speakers"><img src="/images/family/green.webp" alt="" width="56" height="56">Green Room</a></li><li><a href="https://onhandformac.com" title="A clipboard manager for your Mac"><img src="/images/family/hand.webp" alt="" width="56" height="56">On Hand</a></li><li><a href="https://coatcheckformac.com" title="Reach the menu bar icons the notch hides"><img src="/images/family/coat.webp" alt="" width="56" height="56">Coat Check</a></li><li><a href="https://killcord.app" title="See your API spend before the bill does"><img src="/images/family/kill.webp" alt="" width="56" height="56">Kill Cord</a></li><li><a href="https://exhibitaformac.com" title="Mark up a screenshot in a few keystrokes"><img src="/images/family/exhibit.webp" alt="" width="56" height="56">Exhibit A</a></li></ul>
+      </div>
+    </section>
+    <div class="wrap foot">
+      <nav class="footer-alts" aria-label="For agents"><a class="label" href="/cli">For agents</a><a href="/agents/claude-code">Claude Code</a><a href="/agents/codex">Codex CLI</a><a href="/agents/cursor">Cursor</a><a href="/agents/gemini-cli">Gemini CLI</a><a href="/agents/aider">Aider</a><a href="/agents/copilot">GitHub Copilot</a><a href="/agents/cline">Cline</a><a href="/agents/ollama">Ollama</a></nav>
+      <nav class="footer-alts" aria-label="Guides"><a class="label" href="/guides">Guides</a><a href="/guides/stop-mac-from-sleeping">Stop your Mac from sleeping</a><a href="/guides/clamshell-mode">Clamshell mode</a><a href="/guides/mac-sleep-settings">Mac sleep settings</a><a href="/guides/keep-mac-screen-on">Keep your Mac screen on</a><a href="/guides/run-ai-agents-overnight">Run AI agents overnight</a><a href="/guides/mac-wont-sleep">Mac won&#x27;t sleep</a><a href="/guides/mac-sleep-timer">Mac sleep timer</a><a href="/guides/put-mac-to-sleep">Put your Mac to sleep</a><a href="/guides/sleep-or-shut-down-mac">Sleep or shut down?</a></nav>
+      <nav class="footer-alts" aria-label="Alternatives"><a class="label" href="/alternatives">Alternatives</a><a href="/alternatives/amphetamine">Amphetamine alternative</a><a href="/alternatives/caffeine">Caffeine alternative</a><a href="/alternatives/caffeinate">caffeinate alternative</a><a href="/alternatives/keepingyouawake">KeepingYouAwake alternative</a><a href="/alternatives/mouse-jiggler">Mouse jiggler alternative</a><a href="/alternatives/awake">Awake alternative</a><a href="/alternatives/insomniax">InsomniaX alternative</a></nav>
+      <nav class="footer-alts" aria-label="Built by Corey Haines"><a class="label" href="https://corey.co/">Built by Corey Haines</a><a href="https://corey.co/projects#mac-apps">More of my projects</a></nav>
+      <span>© 2026 Corey Haines. <a href="https://github.com/coreyhaines31/midnightoil/blob/main/LICENSE">FSL-1.1-MIT License</a>.</span>
+      <span><a href="https://github.com/coreyhaines31/midnightoil">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/coreyhaines31/midnightoil/releases">Releases</a> &nbsp;·&nbsp; <a href="https://github.com/coreyhaines31/midnightoil/issues">Issues</a> &nbsp;·&nbsp; <a href="/cli">For agents</a> &nbsp;·&nbsp; <a href="/teams">Teams</a> &nbsp;·&nbsp; <a href="/about">About</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

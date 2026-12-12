@@ -18,6 +18,7 @@ from agents import AGENTS, UPDATED as AGENTS_UPDATED  # noqa: E402
 from cli import AGENT_LINE, ASKS, CLI, COMMANDS, COMPARE, OPTIONS, TERMINAL  # noqa: E402
 from teams import CHECKOUT, DOCS, LEGAL, SALES_OPEN, TEAMS  # noqa: E402
 from demo import BREW, DEFS, DEMO, SIDE, STAGE  # noqa: E402
+from about import ABOUT  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DOWNLOAD = "https://github.com/coreyhaines31/midnightoil/releases/latest"
@@ -834,6 +835,7 @@ if __name__ == "__main__":
         render_doc(d, d["eyebrow"])
     for d in LEGAL:
         render_doc(d)
+    render_doc(ABOUT)
     for g in GUIDES:
         render_guide(g)
     render_guides_hub()
