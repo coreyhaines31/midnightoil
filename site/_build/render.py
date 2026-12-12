@@ -327,7 +327,7 @@ def article_schema(g, path):
     data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": g["h1"],
             "description": g["description"], "url": f"https://midnightoil.app{path}",
             "dateModified": g.get("updated", UPDATED), "image": "https://midnightoil.app/images/og.png",
-            "author": {"@type": "Person", "name": "Corey Haines", "url": "https://corey.co"},
+            "author": {"@type": "Person", "@id": "https://corey.co/#person", "name": "Corey Haines", "url": "https://corey.co"},
             "publisher": {"@type": "Organization", "name": "Midnight Oil", "url": "https://midnightoil.app/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>'
 
