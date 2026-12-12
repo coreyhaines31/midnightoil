@@ -361,17 +361,24 @@ def render_guide(g):
 
 def render_guides_hub():
     path = "/guides"
-    cards = "".join(f'          <a href="/guides/{g["slug"]}"><b>{esc(g["card_title"])}</b><span>{esc(g["card_blurb"])}</span></a>\n' for g in GUIDES)
+    groups = {
+        "Keep a job running": ("run-ai-agents-overnight", "stop-mac-from-sleeping", "clamshell-mode"),
+        "Set up sleep and display timers": ("mac-sleep-settings", "keep-mac-screen-on", "mac-sleep-timer"),
+        "Get your Mac to sleep": ("mac-wont-sleep", "put-mac-to-sleep", "sleep-or-shut-down-mac"),
+    }
+    cards = {g['slug']: f'          <a href="/guides/{g["slug"]}"><b>{esc(g["card_title"])}</b><span>{esc(g["card_blurb"])}</span></a>\n' for g in GUIDES}
+    sections = "".join(f'<div class="guide-group"><h2>{title}</h2><div class="related">\n'
+                       + ''.join(cards.pop(slug) for slug in slugs) + '</div></div>\n' for title, slugs in groups.items())
+    assert not cards, f"Missing guide group for {list(cards)}"
     write(path, f'''{head("Mac sleep guides: keep a Mac awake, or let it sleep", "How macOS sleep works and how to control it: stop a Mac from sleeping, clamshell mode, sleep settings, keeping the screen on, and running AI agents overnight.", path)}{nav()}  <main>
     <div class="wrap sub-hero">
       <div class="eyebrow">Guides</div>
-      <h1>How Mac sleep works, and how to control it</h1>
-      <p class="lede">Straight answers to the questions people ask about keeping a Mac awake, using what macOS already has, and where an app helps.</p>
+      <h1>Mac sleep guides</h1>
+      <p class="lede">For one long job, <a href="/demo">try a temporary session</a>. For everyday sleep and display settings, start with the built-in macOS controls below.</p>
     </div>
     <section class="tight">
       <div class="wrap">
-        <div class="related">
-{cards}        </div>
+        {sections}
       </div>
     </section>
 {cta("Keep your Mac awake in one click.")}  </main>

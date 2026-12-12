@@ -53,6 +53,8 @@
     <radialGradient id="spun" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#c9cbcd"></stop><stop offset=".8" stop-color="#8f9193"></stop><stop offset="1" stop-color="#b8babc"></stop></radialGradient>
     <radialGradient id="face" cx=".5" cy="1.1" r="1"><stop offset="0" stop-color="#e2ddcf"></stop><stop offset=".7" stop-color="#f4f2eb"></stop></radialGradient>
     <radialGradient id="faceLit" cx=".5" cy="1.1" r="1"><stop offset="0" stop-color="#e4b768"></stop><stop offset=".75" stop-color="#f6dfaa"></stop></radialGradient>
+    <linearGradient id="drumFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#9fa1a3"/></linearGradient>
+    <linearGradient id="drumShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
     <radialGradient id="glass" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#4a5566"></stop><stop offset=".35" stop-color="#151a22"></stop><stop offset="1" stop-color="#05070a"></stop></radialGradient>
     <linearGradient id="black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2c"></stop><stop offset="1" stop-color="#141415"></stop></linearGradient>
   </defs>
@@ -75,9 +77,9 @@
     <div class="wrap hero">
       <div class="bx-hero-grid">
         <div>
-          <a class="bx-badge" href="#free"><i></i><b>Free</b> No account, no subscription, no catch.</a>
-          <h1>Let your AI agents<br><span>work while you sleep.</span></h1>
-          <p class="bx-lede lede">Midnight Oil keeps your Mac awake so Claude Code, Codex, and Cursor can finish the job. Overnight, while you run an errand, even with the lid closed in your bag.</p>
+          <a class="bx-badge" href="#free"><i></i>Free · No account required</a>
+          <h1>Keep your Mac awake<br><span>just long enough.</span></h1>
+          <p class="bx-lede lede">Running Claude Code or a big download? Pick a timer, app, or file in the menu bar. When the session ends, your Mac can sleep as usual.</p>
           <div class="bx-cta actions">
         <a class="pill big" href="/download"><svg aria-hidden="true"><use href="#i-download"/></svg>Download free</a>
         <a class="pill big glass" href="https://github.com/coreyhaines31/midnightoil"><svg aria-hidden="true"><use href="#i-github"/></svg>View source code</a>
@@ -86,14 +88,28 @@
         <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.81 4.2.61a.75.75 0 0 1 .42 1.28l-3.04 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.35l-3.76 1.97a.75.75 0 0 1-1.09-.79l.72-4.19L.83 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg>
         <span><span data-stars-count>0</span> <span data-stars-label>stars</span> on GitHub</span>
       </a>
-          <p class="fineprint">macOS 14 or later · Apple Silicon and Intel · Notarized by Apple · <code>brew install --cask coreyhaines31/tap/midnightoil</code></p>
+          <p class="fineprint">macOS 14+ · Apple Silicon and Intel · Notarized by Apple</p>
         </div>
-        <div class="bx-mount" role="img" aria-label="The Midnight Oil menu: tape reels and an elapsed counter showing the Mac awake since 7:12 AM, and the session options below it.">
+        <div class="bx-mount preview" data-demo data-preview>
           <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
-          <div class="pop dark" style="--acc:#7a74ff" data-pop="oil"><div class="menuwrap dark"><div class="mcard"><div class="fas"><div class="fh"><span class="np"><i></i>AWAKE</span><span class="ts">Since 7:12 AM</span></div><svg viewBox="0 0 312 104" role="img" aria-label="Tape counter, awake 14 hours 46 minutes"><defs><clipPath id="m3"><rect x="3" y="3" width="306" height="98" rx="4"></rect></clipPath><linearGradient id="drumFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"></stop><stop offset="1" stop-color="#9fa1a3"></stop></linearGradient><linearGradient id="drumShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"></stop><stop offset=".3" stop-color="#000" stop-opacity="0"></stop><stop offset=".7" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".6"></stop></linearGradient></defs><rect x="1.5" y="1.5" width="309" height="101" rx="5.5" fill="url(#chrome)"></rect><rect x="3" y="3" width="306" height="98" rx="4" fill="url(#faceLit)"></rect><g clip-path="url(#m3)"><path d="M60 76L98 91H214L252 76" fill="none" stroke="#2a2216" stroke-opacity=".8" stroke-width="1.6"></path><circle cx="98" cy="91" r="3" fill="url(#chrome)" stroke="#2a2216" stroke-opacity=".5" stroke-width=".6"></circle><circle cx="214" cy="91" r="3" fill="url(#chrome)" stroke="#2a2216" stroke-opacity=".5" stroke-width=".6"></circle><rect x="143" y="89" width="26" height="9" rx="1.5" fill="url(#chrome)" stroke="#2a2216" stroke-opacity=".55" stroke-width=".7"></rect><circle cx="60" cy="48" r="28" fill="#2a2216" opacity="0.85"></circle><path d="M28 48a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM53.47 21.8A27 27 0 0 1 81.84 32.13L68.92 39.97A12 12 0 0 0 58.33 36.12ZM85.95 55.44A27 27 0 0 1 62.82 74.85L62.49 59.74A12 12 0 0 0 71.13 52.5ZM40.58 66.76A27 27 0 0 1 35.33 37.02L48.59 44.29A12 12 0 0 0 50.54 55.39Z" fill="url(#chrome)" fill-rule="evenodd"></path><circle cx="60" cy="48" r="32" fill="none" stroke="#2a2216" stroke-opacity=".55" stroke-width=".8"></circle><circle cx="60" cy="48" r="7" fill="#2a2216" opacity=".9"></circle><circle cx="60" cy="48" r="4.2" fill="#d9dadb"></circle><circle cx="66.5" cy="46.85" r="1.3" fill="#d9dadb"></circle><circle cx="57.74" cy="54.2" r="1.3" fill="#d9dadb"></circle><circle cx="55.76" cy="42.94" r="1.3" fill="#d9dadb"></circle><circle cx="252" cy="48" r="28" fill="#2a2216" opacity="0.85"></circle><path d="M220 48a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM269.71 27.62A27 27 0 0 1 277.53 56.79L263.69 50.7A12 12 0 0 0 260.78 39.82ZM260.79 73.53A27 27 0 0 1 231.62 65.71L243.82 56.78A12 12 0 0 0 254.7 59.69ZM225.5 42.85A27 27 0 0 1 246.85 21.5L248.49 36.52A12 12 0 0 0 240.52 44.49Z" fill="url(#chrome)" fill-rule="evenodd"></path><circle cx="252" cy="48" r="32" fill="none" stroke="#2a2216" stroke-opacity=".55" stroke-width=".8"></circle><circle cx="252" cy="48" r="7" fill="#2a2216" opacity=".9"></circle><circle cx="252" cy="48" r="4.2" fill="#d9dadb"></circle><circle cx="256.67" cy="52.67" r="1.3" fill="#d9dadb"></circle><circle cx="245.62" cy="49.71" r="1.3" fill="#d9dadb"></circle><circle cx="253.71" cy="41.62" r="1.3" fill="#d9dadb"></circle><rect x="100" y="22" width="50" height="36" rx="3" fill="url(#drumFrame)" stroke="#000" stroke-opacity=".3"></rect><rect x="104" y="26" width="20" height="28" rx="2" fill="#161616"></rect><rect x="104" y="26" width="20" height="28" rx="2" fill="url(#drumShade)"></rect><text x="114" y="46.5" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="19" fill="#ecebe6">1</text><rect x="126" y="26" width="20" height="28" rx="2" fill="#161616"></rect><rect x="126" y="26" width="20" height="28" rx="2" fill="url(#drumShade)"></rect><text x="136" y="46.5" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="19" fill="#ecebe6">4</text><rect x="162" y="22" width="50" height="36" rx="3" fill="url(#drumFrame)" stroke="#000" stroke-opacity=".3"></rect><rect x="166" y="26" width="20" height="28" rx="2" fill="#161616"></rect><rect x="166" y="26" width="20" height="28" rx="2" fill="url(#drumShade)"></rect><text x="176" y="46.5" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="19" fill="#ecebe6">4</text><rect x="188" y="26" width="20" height="28" rx="2" fill="#161616"></rect><rect x="188" y="26" width="20" height="28" rx="2" fill="url(#drumShade)"></rect><text x="198" y="46.5" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="19" fill="#ecebe6">6</text><circle cx="156" cy="35.5" r="1.6" fill="#2a2216" opacity=".85"></circle><circle cx="156" cy="44.5" r="1.6" fill="#2a2216" opacity=".85"></circle><text x="156" y="74" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="500" font-size="10" letter-spacing="2.5" fill="#2a2216" opacity=".8">ELAPSED</text><rect x="3" y="3" width="306" height="14" fill="#fff" opacity="0.05"></rect></g><circle cx="11" cy="11" r="3" fill="#1b1b1b" opacity=".75"></circle></svg><div class="labs"><span class="lo">Until you end it</span><span class="ls">Session</span></div></div><div class="verdict"><span class="led-l go">Keeping awake</span><b>Keeping your Mac awake</b><p>Until you end it. Started by the “Docked at desk” trigger.</p></div><div class="row noico"><span class="nm">Allow display sleep</span><span class="vl"><span class="tog"></span></span><span class="sb">The Mac stays awake, the screen can turn off</span></div><div class="row noico"><span class="nm">Stay awake with lid closed</span><span class="vl"><span class="tog"></span></span><span class="sb">Laptops only · installs the Closed-Lid Helper once</span></div><div style="height:6px"></div></div><div class="nmenu"><div class="ni"><span class="nico"></span><span class="nt">Extend Session</span><span class="nk"><span class="sa">›</span></span></div><div class="ni"><span class="nico"></span><span class="nt">End Session</span><span class="nk">⌘X</span></div><hr><div class="ni"><span class="nico"></span><span class="nt">Keep Awake Indefinitely</span><span class="nk">⌘I</span></div><div class="ni"><span class="nico"></span><span class="nt">Keep Awake For</span><span class="nk"><span class="sa">›</span></span></div><div class="ni"><span class="nico"></span><span class="nt">Keep Awake Until</span><span class="nk"><span class="sa">›</span></span></div><div class="ni"><span class="nico"></span><span class="nt">While App Is Running</span><span class="nk"><span class="sa">›</span></span></div><div class="ni"><span class="nico"></span><span class="nt">While File Is Downloading…</span><span class="nk">⌘F</span></div><hr><div class="ni"><span class="nico"></span><span class="nt">Settings…</span><span class="nk">⌘,</span></div><div class="ni"><span class="nico"></span><span class="nt">Check for Updates…</span><span class="nk"></span></div><div class="ni"><span class="nico"></span><span class="nt">About Midnight Oil</span><span class="nk"></span></div><hr><div class="ni"><span class="nico"></span><span class="nt">Quit Midnight Oil</span><span class="nk">⌘Q</span></div></div></div></div>
+          <div class="preview-label">Session preview</div>
+          <div class="modes" role="group" aria-label="Keep awake" hidden>
+            <button data-mode="app" aria-pressed="true">App</button>
+            <button data-mode="after" aria-pressed="false">Timer</button>
+            <button data-mode="download" aria-pressed="false">File</button>
+          </div>
+          <div class="pop dark" style="--acc:var(--bx-accent)" data-demo-panel></div>
+          <div class="sleep-track" aria-hidden="true"><span>Awake</span><i></i><span>Normal sleep</span></div>
+          <div class="outcome" data-outcome role="status">
+            <b>Awake while Terminal runs</b>
+            <span>Normal sleep resumes when Terminal quits.</span>
+          </div>
+          <button class="preview-end" data-finish hidden>Quit Terminal</button>
         </div>
       </div>
-      <div class="agent-install">
+      <details class="agent-install">
+        <summary>Install with Homebrew or an AI agent</summary>
+        <div class="demo-brew"><code id="brew">brew install --cask coreyhaines31/tap/midnightoil</code><button class="pill glass" type="button" data-copy="brew">Copy</button></div>
         <div class="agent-head">
           <div><b>Install with your AI agent</b><span>Paste this into Claude Code, Codex, or Cursor.</span></div>
           <button class="pill glass" type="button" data-copy="agent-prompt">Copy prompt</button>
@@ -110,7 +126,7 @@
 5. Tell me to look for the oil lamp icon in my menu bar, that closed-lid mode needs a one-time approval in Settings › Closed Lid, and that from now on I can just ask you to keep my Mac awake. You'll do it with the `midnightoil` command (see `midnightoil --help`; if it isn't on the PATH, it's at "/Applications/Midnight Oil.app/Contents/MacOS/midnightoil").
 6. Ask me whether future agent sessions should know about Midnight Oil. Only if I say yes, append this to your own global instructions file (~/.claude/CLAUDE.md for Claude Code, ~/.codex/AGENTS.md for Codex), unless it's already there, and tell me which file you changed:
    For commands that take more than a few minutes, run them through `midnightoil run -- &lt;command&gt;` so the Mac stays awake until they finish.</pre>
-      </div>
+      </details>
     </div>
   </header>
 
@@ -120,14 +136,14 @@
       <div class="wrap">
         <div class="showcase-head">
           <h2>11:04 PM. You went to bed. <br>The migration didn't.</h2>
-          <p>Midnight Oil holds the Mac awake through the night while the agent works, then hands it back at seven.</p>
+          <p>Choose Keep Awake Until → 7 AM. Even if the migration finishes early, normal sleep resumes at seven.</p>
         </div>
         <div class="night-stage">
         <div class="laptop">
           <div class="toast t1"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Keeping your Mac awake</b><span>Until 7 AM · Claude Code running</span></div></div>
           <div class="toast t2"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Lid closed · still working</b><span>Codex is on task 14 of 22</span></div></div>
-          <div class="toast t3"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Overnight run finished</b><span>Terminal quit · Sleep allowed</span></div></div>
-          <div class="toast t4"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Trigger: Docked at desk</b><span>Display connected · On power</span></div></div>
+          <div class="toast t3"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Session ended at 7 AM</b><span>Normal sleep restored</span></div></div>
+          <div class="toast t4"><img src="/images/icon-96.webp" alt="" width="36" height="36"><div><b>Display sleep allowed</b><span>Screen off · Mac awake</span></div></div>
           <div class="lid">
             <div class="display">
               <div class="menubar">
@@ -317,6 +333,7 @@
       <div class="wrap">
         <div class="section-head center">
           <h2>Three clicks, then walk away.</h2>
+          <p><a href="/demo">Try the menu in your browser</a> without changing your Mac’s sleep settings.</p>
         </div>
         <div class="frames">
           <div class="frame">
@@ -459,8 +476,8 @@
       <div class="wrap">
         <div class="cta-card">
           <img src="/images/icon-192.webp" alt="" width="96" height="96">
-          <h2>Give your agents the night shift.</h2>
-          <p>Free. No account, no subscription.</p>
+          <h2>Ready for your next long job?</h2>
+          <p>Open the DMG, drag Midnight Oil to Applications, then launch it and click the oil lamp in your menu bar.</p>
           <div class="actions">
             <a class="pill big" href="/download"><svg aria-hidden="true"><use href="#i-download"/></svg>Download free</a>
             <a class="pill big glass" href="https://github.com/coreyhaines31/midnightoil"><svg aria-hidden="true"><use href="#i-github"/></svg>View source code</a>
@@ -506,6 +523,7 @@
     </div>
   </footer>
   <!-- /footer -->
+  <script src="/demo.js" defer></script>
   <script>
     // On small screens the terminal shows its last lines, like a real one.
     const log = document.querySelector(".term pre");
