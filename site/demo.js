@@ -14,12 +14,12 @@
   const now = () => base + (performance.now() - realBase) * speed;
   const setSpeed = value => { base = now(); realBase = performance.now(); speed = value; };
 
-  // Sample state: a session the "Docked at desk" trigger started a little over two hours ago.
-  let session = { kind: "trigger", trigger: "Docked at desk", start: now() - (2 * HOUR + 13 * MIN + 50 * SEC), displaySleep: false, lid: false };
+  // A sample session that started a little over two hours ago.
+  let session = { kind: "trigger", trigger: "Claude Code running", start: now() - (2 * HOUR + 13 * MIN + 50 * SEC), displaySleep: false, lid: false };
   let recap = null;
   let helperInstalled = false;
   let open = null;
-  const triggersOn = new Set(["Docked at desk"]);
+  const triggersOn = new Set([session.trigger]);
 
   const MINUTES = [5, 10, 15, 30, 45], HOURS = [1, 2, 3, 4, 6, 8, 12], EXTEND = [5, 15, 30, 60, 120];
   const APPS = ["Claude", "Cursor", "Ghostty", "Terminal", "Xcode"];
@@ -66,13 +66,14 @@
   };
   const endSummary = s => {
     switch (s.kind) {
+      case "trigger": return `While “${s.trigger}” matches`;
       case "app": return `While ${s.app} runs`;
       case "download": return "While a file downloads";
       case "after": case "until": return `Until ${clock(s.end)}`;
       default: return "Until you end it";
     }
   };
-  const verdictText = s => s.trigger ? `${detail(s)}. Started by the “${s.trigger}” trigger.` : `${detail(s)}.`;
+  const verdictText = s => s.trigger ? "Normal sleep resumes when no trigger matches." : `${detail(s)}.`;
 
   const start = (kind, extra = {}) => {
     const t = now();
@@ -92,6 +93,7 @@
     session = null;
     open = null;
     render();
+    say(`${cause}. Your Mac can sleep again.`);
   };
 
   // MARK: - Fascia instruments
@@ -230,7 +232,7 @@
       ${svg}
       <div class="labs"><span class="lo" data-lo>${esc(lo)}</span><span class="ls">${ls}</span></div></div>`;
 
-  const sessionCard = s => {
+  const instrument = s => {
     const g = gauge(s);
     let svg;
     if (g === "reels") svg = reels(true, "ELAPSED", "Tape counter, time awake");
@@ -240,8 +242,12 @@
     } else {
       svg = meter({ major: 4, minor: 6, labels: [[0, "0"], [.25, "6"], [.5, "12"], [.75, "18"], [1, "24"]], bands: [], word: "HOURS", label: "24-hour meter" });
     }
+    return svg;
+  };
+
+  const sessionCard = s => {
     const lidSub = helperInstalled ? "Keep working with the lid shut" : "Installs the Closed-Lid Helper once";
-    return `<div class="mcard">${fascia("Awake", `Since ${clock(s.start)}`, endSummary(s), "Session", svg)}
+    return `<div class="mcard">${fascia("Awake", `Since ${clock(s.start)}`, endSummary(s), "Session", instrument(s))}
       <div class="verdict"><span class="led-l go">Keeping awake</span><b>Keeping your Mac awake</b><p data-verdict>${esc(verdictText(s))}</p></div>
       <div class="row noico"><span class="nm">Allow display sleep</span><span class="vl"><button type="button" class="tog${s.displaySleep ? " on" : ""}" role="switch" aria-checked="${s.displaySleep}" aria-label="Allow display sleep" data-action="display"></button></span><span class="sb">The Mac stays awake, the screen can turn off</span></div>
       <div class="row noico"><span class="nm">Stay awake with lid closed</span><span class="vl"><button type="button" class="tog${s.lid ? " on" : ""}" role="switch" aria-checked="${s.lid}" aria-label="Stay awake with lid closed" data-action="lid"></button></span><span class="sb">${lidSub}</span></div>
@@ -250,13 +256,18 @@
 
   const recapCard = r => {
     const awake = r.end - r.start;
-    return `<div class="mcard">${fascia("Awake", `Ended ${clock(r.end)}`, `${short(awake)} away`, "Last session", reels(false, "STOPPED", "Last session, reels stopped"), false)}
-      <div class="verdict"><span class="led-l off">Idle</span><b>While you were away</b><p>${esc(`Kept working ${short(awake)} of a ${short(awake)} session. Ended ${clock(r.end)} · ${r.cause}.`)}</p></div></div>`;
+    return `<div class="mcard">${fascia("Idle", `Ended ${clock(r.end)}`, `${short(awake)} awake`, "Last session", reels(false, "STOPPED", "Last session, reels stopped"), false)}
+      <div class="verdict"><span class="led-l off">Idle</span><b>Normal sleep restored</b><p>${esc(r.cause)}. Your Mac can sleep on its usual schedule.</p></div></div>`;
   };
 
   const render = () => {
+    const focused = panel.contains(document.activeElement) && document.activeElement.dataset.action;
     const card = session ? sessionCard(session) : recap ? recapCard(recap) : "";
     panel.innerHTML = `${card}<div class="nmenu">${menuItems()}</div>`;
+    if (focused) {
+      const next = panel.querySelector(`[data-action="${focused}"]`) || panel.querySelector("button");
+      next.focus();
+    }
     drums = {};
     if (!session && recap) setDrums(recap.end - recap.start, false);
     syncTriggers();
@@ -338,6 +349,42 @@
     requestAnimationFrame(spin);
   };
 
+  // Homepage: show the same instruments at two points in a sample job, without a running clock.
+  if (stage.hasAttribute("data-preview")) {
+    const modes = stage.querySelector(".modes");
+    const finish = stage.querySelector("[data-finish]");
+    const outcome = stage.querySelector("[data-outcome]");
+    const examples = {
+      app: { label: "While Terminal runs", title: "Terminal is running", when: "when Terminal quits", action: "Quit Terminal", done: "Terminal quit" },
+      after: { label: "2 hours · Until midnight", title: "45 minutes left", when: "at midnight", action: "Skip to midnight", done: "Timer expired" },
+      download: { label: "While archive.zip downloads", title: "Downloading archive.zip", when: "when the download finishes", action: "Finish download", done: "Download finished" },
+    };
+    const show = (kind, ended) => {
+      const example = examples[kind];
+      const timed = kind === "after";
+      stage.classList.toggle("ended", ended);
+      session = ended ? null : { kind, start: 0, end: 2 * HOUR };
+      for (const button of modes.children) button.setAttribute("aria-pressed", String(button.dataset.mode === kind));
+      const svg = ended ? reels(false, "STOPPED", "Session ended") : instrument(session);
+      panel.innerHTML = fascia(ended ? "Idle" : "Awake", ended ? `Ended ${timed ? "12:00 AM" : "11:15 PM"}` : "Since 10:00 PM",
+        ended ? example.done : example.label, ended ? "Last session" : "Session", svg, !ended);
+      drums = {};
+      if (timed && !ended) {
+        setNeedle(45 / 120);
+        setBands([[0, 45 / 120, 3, .9]]);
+      } else setDrums(ended && timed ? 2 * HOUR : 75 * MIN, false);
+      outcome.querySelector("b").textContent = ended ? "Normal sleep restored" : example.title;
+      outcome.querySelector("span").textContent = ended ? "Your Mac can sleep on its usual schedule." : `Normal sleep resumes ${example.when}.`;
+      finish.textContent = ended ? "Replay session" : example.action;
+      finish.onclick = () => show(kind, !ended);
+    };
+    modes.hidden = finish.hidden = false;
+    for (const button of modes.children) button.onclick = () => show(button.dataset.mode, false);
+    show("app", false);
+    if (!reduceMotion) requestAnimationFrame(spin);
+    return;
+  }
+
   // MARK: - Actions
 
   const SAYINGS = {
@@ -358,7 +405,6 @@
       case "open":
         open = open === arg ? null : arg;
         render();
-        panel.querySelector(`[data-action="open:${arg}"]`)?.focus();
         return;
       case "indefinite": start("indefinite"); say("Keeping your Mac awake until you end the session."); break;
       case "for": start("after", { end: now() + Number(arg) * MIN }); say(`Keeping your Mac awake for ${durationTitle(Number(arg))}.`); break;
@@ -405,7 +451,13 @@
     closeDialog();
     say("Helper installed. On your Mac you'd approve it once in System Settings › Login Items.");
   });
-  dialog.addEventListener("keydown", event => { if (event.key === "Escape") closeDialog(); });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeDialog();
+    if (event.key === "Tab") {
+      event.preventDefault();
+      dialog.querySelector("button:not(:focus)").focus();
+    }
+  });
 
   icon.addEventListener("click", () => {
     const pop = stage.querySelector(".pop");
@@ -430,7 +482,7 @@
       if (session?.trigger === name) {
         const other = [...triggersOn][0];
         if (other) { start("trigger", { trigger: other }); say(`“${name}” stopped matching, so the “${other}” trigger took over.`); }
-        else { end("Trigger stopped matching"); say(`“${name}” stopped matching, so the session ended on its own.`); }
+        else end(`“${name}” stopped matching`);
       } else {
         syncTriggers();
         say(`“${name}” stopped matching. It wasn't running the session, so nothing changed.`);

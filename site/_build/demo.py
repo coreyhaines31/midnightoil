@@ -6,11 +6,9 @@ DEMO = {
     "description": ("A working web copy of Midnight Oil's menu bar panel. Start, extend and end a session, "
                     "watch the counter run, and flip display sleep and closed-lid mode. Sample data, nothing to install."),
     "eyebrow": "Live demo",
-    "h1": "Try the menu before you install it.",
-    "lede": ("This is the Midnight Oil menu, rebuilt for the web. Start a session, extend it, end it, and flip the "
-             "switches. Everything runs in this page with sample data, so nothing on your Mac changes."),
-    "caption": ("A web demo with sample data. The triggers, apps and files are made up, and the session lives "
-                "only in this tab. It never touches your Mac and saves nothing you do."),
+    "h1": "When can your Mac sleep again?",
+    "lede": "Try the menu with a sample job. Nothing changes on your Mac.",
+    "caption": "Open the DMG, drag Midnight Oil to Applications, then launch it and click the oil lamp in your menu bar.",
 }
 
 BREW = "brew install --cask coreyhaines31/tap/midnightoil"
@@ -26,7 +24,7 @@ DEFS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 
 LAMP_ICON = '<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="lamp-flame" d="M9.9 0.1C9.13 1.73 12.33 3.06 12.2 5.28C12.14 6.76 10.73 7.5 9 7.5C7.14 7.5 5.8 6.61 5.8 5.13C5.8 3.8 6.82 3.21 7.34 2.32C7.72 3.21 8.1 3.65 8.62 3.8C7.98 2.17 9.13 0.84 9.9 0.1Z"/><path class="lamp-wick" d="M9.73 0.8C9.1 2.21 11.7 3.36 11.6 5.28C11.55 6.56 10.4 7.2 9 7.2C7.49 7.2 6.4 6.43 6.4 5.15C6.4 4 7.23 3.49 7.65 2.72C7.96 3.49 8.27 3.87 8.69 4C8.17 2.59 9.1 1.44 9.73 0.8Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><rect x="5.6" y="7.7" width="6.8" height="1.6" rx=".5"/><rect x="2.25" y="10.05" width="13.5" height="7.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.8" y="13.2" width="8.4" height="2.4" rx=".4"/></svg>'
 
-# The panel itself is drawn by demo.js; without JavaScript the homepage's static panel says what it looks like.
+# The panel itself is drawn by demo.js.
 STAGE = f"""<div class="demo-stage" data-demo>
           <div class="demo-mbar">
             <span class="demo-mbar-apple" aria-hidden="true"></span>
@@ -36,7 +34,7 @@ STAGE = f"""<div class="demo-stage" data-demo>
           <div class="bx-mount demo-mount">
             <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
             <div class="pop dark" style="--acc:#7a74ff" id="demo-panel"><div class="menuwrap dark" data-demo-panel>
-              <noscript><p class="demo-noscript">The live demo needs JavaScript. The <a href="/">homepage</a> shows the same menu as a picture.</p></noscript>
+              <noscript><p class="demo-noscript">The live demo needs JavaScript. <a href="/#how">See the three steps instead.</a></p></noscript>
             </div></div>
             <div class="demo-dialog" data-demo-dialog hidden role="alertdialog" aria-modal="true" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-text">
               <div class="demo-dialog-box">
@@ -52,16 +50,16 @@ STAGE = f"""<div class="demo-stage" data-demo>
 
 SIDE = """<div class="demo-side">
           <div class="demo-card">
-            <h2>Things that happen on a real Mac</h2>
-            <p>Triggers start a session on their own when your setup matches, and end it when it stops matching. Try two sample ones.</p>
+            <h2>Keep awake while Claude Code runs</h2>
+            <p>Quit the sample app to see normal sleep return. If you also dock the Mac, you’ll need to undock it too.</p>
             <div class="demo-sim">
+              <button type="button" class="demo-btn" data-demo-trigger="Claude Code running" data-on="Quit Claude Code" data-off="Start Claude Code">Quit Claude Code</button>
               <button type="button" class="demo-btn" data-demo-trigger="Docked at desk" data-on="Undock" data-off="Dock at desk">Dock at desk</button>
-              <button type="button" class="demo-btn" data-demo-trigger="Claude Code running" data-on="Quit Claude Code" data-off="Start Claude Code">Start Claude Code</button>
             </div>
           </div>
           <div class="demo-card">
-            <h2>Don't want to wait?</h2>
-            <p>Run the demo clock at one minute per second to watch the counter roll and timed sessions run out.</p>
+            <h2>Try a five-second timer</h2>
+            <p>Choose <b>Keep Awake For → 5 minutes</b> in the menu. Turn on fast-forward to run one minute per second.</p>
             <label class="demo-switch"><button type="button" class="tog" role="switch" aria-checked="false" data-demo-speed aria-label="Fast-forward the demo clock"></button><span>Fast-forward</span></label>
           </div>
           <div class="demo-card">

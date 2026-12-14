@@ -21,7 +21,7 @@ from demo import BREW, DEFS, DEMO, SIDE, STAGE  # noqa: E402
 from about import ABOUT  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-DOWNLOAD = "https://github.com/coreyhaines31/midnightoil/releases/latest"
+DOWNLOAD = "/download"  # site/api/download.js redirects to the newest disk image
 REPO = "https://github.com/coreyhaines31/midnightoil"
 
 DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" '
@@ -33,7 +33,7 @@ GITHUB_ICON = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                '.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 '
                '.21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>')
 # The two main calls to action, everywhere a page offers the download.
-CTAS = (f'<a class="pill big" href="https://github.com/coreyhaines31/midnightoil/releases/latest">{DOWNLOAD_ICON}Download free</a>\n'
+CTAS = (f'<a class="pill big" href="{DOWNLOAD}">{DOWNLOAD_ICON}Download free</a>\n'
         f'        <a class="pill big glass" href="https://github.com/coreyhaines31/midnightoil">{GITHUB_ICON}View source code</a>')
 
 # Self-hosted Barlow from mac-app-kit site-kit/sections/fonts.html. font-display: optional keeps the layout still.
@@ -368,17 +368,24 @@ def render_guide(g):
 
 def render_guides_hub():
     path = "/guides"
-    cards = "".join(f'          <a href="/guides/{g["slug"]}"><b>{esc(g["card_title"])}</b><span>{esc(g["card_blurb"])}</span></a>\n' for g in GUIDES)
+    groups = {
+        "Keep a job running": ("run-ai-agents-overnight", "stop-mac-from-sleeping", "clamshell-mode"),
+        "Set up sleep and display timers": ("mac-sleep-settings", "keep-mac-screen-on", "mac-sleep-timer"),
+        "Get your Mac to sleep": ("mac-wont-sleep", "put-mac-to-sleep", "sleep-or-shut-down-mac"),
+    }
+    cards = {g['slug']: f'          <a href="/guides/{g["slug"]}"><b>{esc(g["card_title"])}</b><span>{esc(g["card_blurb"])}</span></a>\n' for g in GUIDES}
+    sections = "".join(f'<div class="guide-group"><h2>{title}</h2><div class="related">\n'
+                       + ''.join(cards.pop(slug) for slug in slugs) + '</div></div>\n' for title, slugs in groups.items())
+    assert not cards, f"Missing guide group for {list(cards)}"
     write(path, f'''{head("Mac sleep guides: keep a Mac awake, or let it sleep", "How macOS sleep works and how to control it: stop a Mac from sleeping, clamshell mode, sleep settings, keeping the screen on, and running AI agents overnight.", path)}{nav()}  <main>
     <div class="wrap sub-hero">
       <div class="eyebrow">Guides</div>
-      <h1>How Mac sleep works, and how to control it</h1>
-      <p class="lede">Straight answers to the questions people ask about keeping a Mac awake, using what macOS already has, and where an app helps.</p>
+      <h1>Mac sleep guides</h1>
+      <p class="lede">For one long job, <a href="/demo">try a temporary session</a>. For everyday sleep and display settings, start with the built-in macOS controls below.</p>
     </div>
     <section class="tight">
       <div class="wrap">
-        <div class="related">
-{cards}        </div>
+        {sections}
       </div>
     </section>
 {cta("Keep your Mac awake in one click.")}  </main>
