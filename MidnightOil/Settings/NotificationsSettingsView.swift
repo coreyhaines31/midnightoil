@@ -32,7 +32,7 @@ struct NotificationsSettingsView: View {
             Section("Sounds") {
                 LabeledContent {
                     HStack {
-                        Picker("", selection: $notificationSound) {
+                        Picker("Notification sound", selection: $notificationSound) {
                             Text("Default").tag(Preferences.defaultSound)
                             Text("None").tag(Preferences.noSound)
                             Divider()
@@ -40,24 +40,28 @@ struct NotificationsSettingsView: View {
                         }
                         .labelsHidden()
                         .managed(Preferences.Key.notificationSound)
-                        Button("Play", systemImage: "play.fill") { SystemSounds.play(notificationSound) }
-                            .labelStyle(.iconOnly)
-                            .help(Help.playSound)
-                            .disabled(notificationSound == Preferences.noSound)
+                        Button("Preview notification sound", systemImage: "play.fill") {
+                            SystemSounds.play(notificationSound)
+                        }
+                        .labelStyle(.iconOnly)
+                        .help(Help.playSound)
+                        .disabled(notificationSound == Preferences.noSound)
                     }
                 } label: {
                     InfoLabel("Notification sound", info: Help.notificationSound)
                 }
                 LabeledContent {
                     HStack {
-                        Picker("", selection: $lidAlarmSound) {
+                        Picker("Lid-close alarm", selection: $lidAlarmSound) {
                             ForEach(sounds, id: \.self) { Text($0).tag($0) }
                         }
                         .labelsHidden()
                         .managed(Preferences.Key.lidAlarmSound)
-                        Button("Play", systemImage: "play.fill") { SystemSounds.play(lidAlarmSound) }
-                            .labelStyle(.iconOnly)
-                            .help(Help.playSound)
+                        Button("Preview lid-close alarm", systemImage: "play.fill") {
+                            SystemSounds.play(lidAlarmSound)
+                        }
+                        .labelStyle(.iconOnly)
+                        .help(Help.playSound)
                     }
                 } label: {
                     InfoLabel("Lid-close alarm", info: Help.lidAlarmSound)

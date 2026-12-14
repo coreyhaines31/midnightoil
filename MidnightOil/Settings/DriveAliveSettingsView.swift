@@ -27,7 +27,7 @@ struct DriveAliveSettingsView: View {
 
             Section {
                 if mounted.isEmpty {
-                    Text("No writable drives found.")
+                    Text(enabled ? "Connect a writable drive, then click Refresh." : "Turn on Drive Alive first.")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(mounted) { volume in
@@ -44,7 +44,7 @@ struct DriveAliveSettingsView: View {
                         }
                         .help(Help.drivePick)
                         Spacer()
-                        Picker("", selection: whenToWake(volume)) {
+                        Picker("When to wake \(volume.name)", selection: whenToWake(volume)) {
                             Text("During sessions").tag(false)
                             Text("Always").tag(true)
                         }
