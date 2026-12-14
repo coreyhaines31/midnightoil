@@ -5,6 +5,7 @@ struct ClosedLidSettingsView: View {
     let helper: HelperClient
 
     @State private var status: HelperClient.Status = .notInstalled
+    @State private var isRemoving = false
     @AppStorage(Preferences.Key.staysAwakeWithLidClosed) private var staysAwakeWithLidClosed = false
     @AppStorage(Preferences.Key.soundsLidAlarm) private var soundsLidAlarm = true
     @AppStorage(Preferences.Key.locksOnLidClose) private var locksOnLidClose = true
@@ -22,7 +23,15 @@ struct ClosedLidSettingsView: View {
 
             Section {
                 LabeledContent {
-                    helperControls
+                    if isRemoving {
+                        HStack {
+                            ProgressView().controlSize(.small)
+                            Text("Removing helper…")
+                        }
+                        .accessibilityElement(children: .combine)
+                    } else {
+                        helperControls
+                    }
                 } label: {
                     InfoLabel("Closed-lid helper", info: Help.helper)
                 }
@@ -75,9 +84,11 @@ struct ClosedLidSettingsView: View {
                 Label("Installed", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
                 Button("Remove") {
+                    isRemoving = true
                     Task {
                         await helper.uninstall()
                         status = helper.status
+                        isRemoving = false
                     }
                 }
                 .help(Help.removeHelper)

@@ -5,6 +5,7 @@ import SwiftUI
 struct ScheduleEditor: View {
     @Binding var schedule: Schedule
     private let daySymbols = Calendar.current.veryShortWeekdaySymbols
+    private let dayNames = Calendar.current.weekdaySymbols
 
     var body: some View {
         // One row when there's room, as in the schedule editor; stacked inside a trigger's condition row.
@@ -24,6 +25,8 @@ struct ScheduleEditor: View {
                     }
                 ))
                 .toggleStyle(.button)
+                .accessibilityLabel(dayNames[day - 1])
+                .help(dayNames[day - 1])
             }
         }
     }

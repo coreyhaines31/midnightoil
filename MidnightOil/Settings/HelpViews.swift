@@ -23,6 +23,7 @@ struct PaneIntro: View {
 
 /// An ⓘ that explains the setting next to it: a tooltip on hover, a popover on click.
 struct InfoButton: View {
+    let topic: String
     let text: String
     @State private var isShowing = false
 
@@ -32,10 +33,12 @@ struct InfoButton: View {
         } label: {
             Image(systemName: "info.circle")
                 .foregroundStyle(.secondary)
+                .frame(width: 22, height: 22)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
         .help(text)
-        .accessibilityLabel("More information")
+        .accessibilityLabel("More information about \(topic)")
         .accessibilityHint(text)
         .popover(isPresented: $isShowing, arrowEdge: .bottom) {
             Text(text)
@@ -60,10 +63,10 @@ struct InfoLabel: View {
     }
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 2) {
             Text(title)
-                .foregroundStyle(isDimmed ? .tertiary : .primary)
-            InfoButton(text: info)
+                .foregroundStyle(isDimmed ? .secondary : .primary)
+            InfoButton(topic: title, text: info)
         }
     }
 }
