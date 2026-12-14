@@ -32,27 +32,12 @@ struct TriggersSettingsView: View {
                     .padding(.vertical, 12)
                 }
                 ForEach($store.triggers) { $trigger in
-                    HStack(spacing: 12) {
-                        Toggle("", isOn: $trigger.isEnabled)
-                            .labelsHidden()
-                            .help(Help.triggerSwitch)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(trigger.name)
-                            Text(trigger.criteria.map(\.summary).joined(separator: " · "))
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        Button("Edit…") { editing = trigger }
-                            .controlSize(.small)
-                            .help(Help.editTrigger)
-                        Button("Remove", systemImage: "minus.circle") { removing = trigger }
-                        .help(Help.removeTrigger)
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.borderless)
-                        .foregroundStyle(.secondary)
-                    }
+                    AutomationRow(
+                        name: trigger.name, summary: trigger.criteria.map(\.summary).joined(separator: " · "),
+                        isEnabled: $trigger.isEnabled,
+                        switchHelp: Help.triggerSwitch, editHelp: Help.editTrigger, removeHelp: Help.removeTrigger,
+                        edit: { editing = trigger }, remove: { removing = trigger }
+                    )
                 }
                 Button("Add Trigger…") {
                     editing = Trigger(name: "New Trigger", criteria: [])

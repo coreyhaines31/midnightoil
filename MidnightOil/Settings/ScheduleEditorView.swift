@@ -24,9 +24,7 @@ struct ScheduleEditorView: View {
                 } header: {
                     InfoLabel("When", info: Help.scheduleWhen)
                 } footer: {
-                    if let problem {
-                        Text(problem).foregroundStyle(.secondary)
-                    } else if schedule.schedule.endMinute < schedule.schedule.startMinute {
+                    if schedule.schedule.endMinute < schedule.schedule.startMinute {
                         Text("Runs past midnight and ends the next morning.").foregroundStyle(.secondary)
                     }
                 }
@@ -60,6 +58,9 @@ struct ScheduleEditorView: View {
 
             Divider()
             HStack {
+                if let problem {
+                    Text(problem).font(.callout).foregroundStyle(.secondary)
+                }
                 Spacer()
                 Button("Cancel") { dismiss() }
                     .keyboardShortcut(.cancelAction)
@@ -68,7 +69,7 @@ struct ScheduleEditorView: View {
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction)
-                .disabled(schedule.name.isEmpty || problem != nil)
+                .disabled(problem != nil)
             }
             .padding(16)
         }
@@ -77,6 +78,7 @@ struct ScheduleEditorView: View {
 
     /// Why the schedule can't be saved yet, if anything.
     private var problem: String? {
+        if schedule.name.isEmpty { return "Enter a schedule name." }
         let times = schedule.schedule
         if times.days.isEmpty { return "Pick at least one day." }
         if times.startMinute == times.endMinute { return "Pick an end time different from the start." }
