@@ -47,6 +47,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         statusItem.menu = menu
 
         statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.setAccessibilityLabel(Brand.name)
         sessions.onChange = { [weak self] in self?.refreshButton() }
         HotKeys.install(sessions: sessions) { [weak self] in self?.settingsWindow.show() }
         NotificationCenter.default.addObserver(
@@ -63,9 +64,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     }
 
     private func refreshButton() {
-        let image = StatusIcon.image(for: sessions.isActive ? .active : .inactive)
-        image?.accessibilityDescription = Brand.name
-        statusItem.button?.image = image
+        statusItem.button?.image = StatusIcon.image(for: sessions.isActive ? .active : .inactive)
 
         var title = ""
         if Preferences.showsRemainingInMenuBar, let remaining = sessions.session?.remaining(at: .now) {
@@ -82,6 +81,9 @@ final class StatusItemController: NSObject, NSMenuDelegate {
                 lidPausedForHeat: sessions.isLidModePausedForHeat
             )
         }
+        let state = sessions.isActive ? "Awake · \(card.endSummary)" : "No active session"
+        statusItem.button?.setAccessibilityValue(state)
+        statusItem.button?.toolTip = "\(Brand.name): \(state)"
     }
 
     // MARK: - Menu
