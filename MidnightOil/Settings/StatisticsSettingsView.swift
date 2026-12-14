@@ -22,6 +22,7 @@ struct StatisticsSettingsView: View {
                         Text("Click the menu bar lamp to start a session. Its stats appear here when it ends.")
                             .frame(maxWidth: 380)
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
                 }
             } else {
