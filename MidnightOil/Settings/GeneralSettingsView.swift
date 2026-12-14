@@ -12,6 +12,7 @@ struct GeneralSettingsView: View {
 
     @AppStorage(Preferences.Key.startsSessionAtLaunch) private var startsSessionAtLaunch = false
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var loginChangeFailed = false
 
     init(updater: Updater, teams: TeamsLicense) {
         self.updater = updater
@@ -52,6 +53,11 @@ struct GeneralSettingsView: View {
             TeamsSection(license: teams)
         }
         .formStyle(.grouped)
+        .alert("Couldn’t change Launch at login", isPresented: $loginChangeFailed) {
+            Button("OK") {}
+        } message: {
+            Text("Check Midnight Oil under System Settings › General › Login Items, then try again.")
+        }
     }
 
     private static var version: String {
@@ -68,6 +74,7 @@ struct GeneralSettingsView: View {
         } catch {
             Self.logger.error("Couldn't change launch at login: \(error.localizedDescription)")
             launchesAtLogin = SMAppService.mainApp.status == .enabled
+            loginChangeFailed = true
         }
     }
 }

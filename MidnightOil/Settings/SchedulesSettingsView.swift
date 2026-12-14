@@ -29,27 +29,11 @@ struct SchedulesSettingsView: View {
                     .padding(.vertical, 12)
                 }
                 ForEach($store.schedules) { $schedule in
-                    HStack(spacing: 12) {
-                        Toggle("", isOn: $schedule.isEnabled)
-                            .labelsHidden()
-                            .help(Help.scheduleSwitch)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(schedule.name)
-                            Text(schedule.summary)
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        Button("Edit…") { editing = schedule }
-                            .controlSize(.small)
-                            .help(Help.editSchedule)
-                        Button("Remove", systemImage: "minus.circle") { removing = schedule }
-                            .help(Help.removeSchedule)
-                            .labelStyle(.iconOnly)
-                            .buttonStyle(.borderless)
-                            .foregroundStyle(.secondary)
-                    }
+                    AutomationRow(
+                        name: schedule.name, summary: schedule.summary, isEnabled: $schedule.isEnabled,
+                        switchHelp: Help.scheduleSwitch, editHelp: Help.editSchedule, removeHelp: Help.removeSchedule,
+                        edit: { editing = schedule }, remove: { removing = schedule }
+                    )
                 }
                 Button("Add Schedule…") { editing = Self.fresh(.workHours, name: "New Schedule") }
                     .help(Help.addSchedule)

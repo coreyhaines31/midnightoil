@@ -21,6 +21,7 @@ struct ConditionList: View {
                         criteria.remove(at: index)
                     }
                     .labelStyle(.iconOnly)
+                    .accessibilityLabel("Remove \(criteria[index].kind.title) condition")
                     .buttonStyle(.borderless)
                     .foregroundStyle(.secondary)
                     .help(Help.removeCondition)
@@ -70,7 +71,7 @@ struct CriterionEditor: View {
         case .ipAddress:
             listEditor(placeholder: "Address prefixes, e.g. 192.168.1.", suggestions: SystemStateReader.ipv4Addresses())
         case .externalDisplay(let connected):
-            Picker("", selection: Binding(
+            Picker("External display", selection: Binding(
                 get: { connected },
                 set: { criterion = .externalDisplay(connected: $0) }
             )) {
@@ -79,14 +80,14 @@ struct CriterionEditor: View {
             }
             .labelsHidden()
         case .powerSource(let kind):
-            Picker("", selection: Binding(get: { kind }, set: { criterion = .powerSource($0) })) {
+            Picker("Power source", selection: Binding(get: { kind }, set: { criterion = .powerSource($0) })) {
                 Text("Power adapter").tag(PowerSourceKind.powerAdapter)
                 Text("Battery").tag(PowerSourceKind.battery)
             }
             .labelsHidden()
         case .batteryLevel(let comparison, let percent):
             HStack {
-                Picker("", selection: Binding(
+                Picker("Battery comparison", selection: Binding(
                     get: { comparison },
                     set: { criterion = .batteryLevel($0, percent: percent) }
                 )) {
@@ -103,7 +104,7 @@ struct CriterionEditor: View {
             }
         case .idle(let comparison, let minutes):
             HStack {
-                Picker("", selection: Binding(
+                Picker("Activity comparison", selection: Binding(
                     get: { comparison },
                     set: { criterion = .idle($0, minutes: minutes) }
                 )) {
@@ -146,9 +147,10 @@ struct CriterionEditor: View {
         )
         return HStack {
             TextField(placeholder, text: text)
+                .help("Enter a value or use + to choose from detected suggestions.")
             Menu("Add", systemImage: "plus") {
                 if suggestions.isEmpty {
-                    Text("Nothing detected")
+                    Text("Nothing detected. Enter a value in the field.")
                 }
                 ForEach(suggestions, id: \.self) { suggestion in
                     Button(suggestion) {
@@ -159,6 +161,8 @@ struct CriterionEditor: View {
                 }
             }
             .labelStyle(.iconOnly)
+            .accessibilityLabel("Add a suggestion for \(criterion.kind.title)")
+            .help("Choose a detected value for this condition.")
             .fixedSize()
         }
     }

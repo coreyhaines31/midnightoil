@@ -20,7 +20,7 @@ struct TriggerEditorView: View {
                 }
 
                 Section {
-                    ConditionList(criteria: $trigger.criteria, emptyText: "Add at least one condition.")
+                    ConditionList(criteria: $trigger.criteria, emptyText: "Choose when your Mac should stay awake.")
                 } header: {
                     InfoLabel("Conditions", info: Help.triggerConditions)
                 }
@@ -44,6 +44,9 @@ struct TriggerEditorView: View {
 
             Divider()
             HStack {
+                if let problem {
+                    Text(problem).font(.callout).foregroundStyle(.secondary)
+                }
                 Spacer()
                 Button("Cancel") { dismiss() }
                     .keyboardShortcut(.cancelAction)
@@ -52,10 +55,16 @@ struct TriggerEditorView: View {
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction)
-                .disabled(trigger.name.isEmpty || trigger.criteria.isEmpty)
+                .disabled(problem != nil)
             }
             .padding(16)
         }
         .frame(width: 600, height: 470)
+    }
+
+    private var problem: String? {
+        if trigger.name.isEmpty { return "Enter a trigger name." }
+        if trigger.criteria.isEmpty { return "Add at least one condition." }
+        return nil
     }
 }
