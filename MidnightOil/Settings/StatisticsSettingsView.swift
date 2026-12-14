@@ -14,19 +14,58 @@ struct StatisticsSettingsView: View {
         Form {
             PaneIntro(intro: Help.Pane.statistics)
 
+            if history.records.isEmpty {
+                Section {
+                    ContentUnavailableView {
+                        Label("No finished sessions yet", systemImage: "clock")
+                    } description: {
+                        Text("Click the menu bar lamp to start a session. Its stats appear here when it ends.")
+                            .frame(maxWidth: 380)
+                    }
+                    .padding(.vertical, 16)
+                }
+            } else {
+                totals
+                SessionList(records: history.records)
+                Section {
+                    HStack {
+                        Button("Export CSV…") { export() }
+                            .help(Help.exportCSV)
+                        Spacer()
+                        Button("Clear History…", role: .destructive) { confirmingClear = true }
+                            .help(Help.clearHistory)
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .frame(height: history.records.isEmpty ? 360 : 660)
+        .confirmationDialog(
+            "Clear all session history?",
+            isPresented: $confirmingClear,
+            titleVisibility: .visible
+        ) {
+            Button("Clear History", role: .destructive) { history.clear() }
+        } message: {
+            Text(Help.clearHistoryConfirm)
+        }
+    }
+
+    private var totals: some View {
+        Group {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Self.hours(week.reduce(0) { $0 + $1.away }))
-                        .font(.system(size: 34, weight: .bold))
+                        .font(.largeTitle.bold())
                         .monospacedDigit()
-                    HStack(spacing: 6) {
-                        Text("worked while you were away in the last 7 days")
+                    HStack(spacing: 2) {
+                        Text("Awake while you were away in the last 7 days")
                             .foregroundStyle(.secondary)
-                        InfoButton(text: Help.away)
+                        InfoButton(topic: "time away", text: Help.away)
                     }
                     Text("\(Self.hours(week.reduce(0) { $0 + $1.awake })) awake in total")
                         .font(.callout)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 4)
 
@@ -48,30 +87,6 @@ struct StatisticsSettingsView: View {
                 }
                 .padding(.vertical, 4)
             }
-
-            SessionList(records: history.records)
-
-            Section {
-                HStack {
-                    Button("Export CSV…") { export() }
-                        .help(Help.exportCSV)
-                    Spacer()
-                    Button("Clear History…", role: .destructive) { confirmingClear = true }
-                        .help(Help.clearHistory)
-                }
-                .disabled(history.records.isEmpty)
-            }
-        }
-        .formStyle(.grouped)
-        .frame(height: 660)
-        .confirmationDialog(
-            "Clear all session history?",
-            isPresented: $confirmingClear,
-            titleVisibility: .visible
-        ) {
-            Button("Clear History", role: .destructive) { history.clear() }
-        } message: {
-            Text(Help.clearHistoryConfirm)
         }
     }
 
@@ -81,6 +96,9 @@ struct StatisticsSettingsView: View {
             Text(title).font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(value)
         .contentShape(Rectangle())
         .help(help)
     }
@@ -156,14 +174,6 @@ private struct SessionList: View {
     }
 
     var body: some View {
-        if records.isEmpty {
-            Section("Recent Sessions") {
-                Text("Finished sessions show up here.")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical, 12)
-            }
-        }
         ForEach(groups, id: \.day) { group in
             Section(Self.dayTitle(group.day)) {
                 ForEach(group.records) { SessionRow(record: $0) }
@@ -188,6 +198,7 @@ private struct SessionRow: View {
                 .foregroundStyle(record.away >= 60 ? Color.orange : Color.secondary)
                 .frame(width: 18)
                 .padding(.top, 2)
+                .accessibilityHidden(true)
                 .help(record.endCause?.label ?? "Ended")
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -198,7 +209,10 @@ private struct SessionRow: View {
             Spacer()
             Text(RemainingTime.short(record.awake))
                 .monospacedDigit()
+                .fixedSize()
+                .accessibilityLabel("\(RemainingTime.short(record.awake)) awake")
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var title: String {
