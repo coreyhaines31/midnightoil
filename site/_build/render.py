@@ -455,7 +455,8 @@ def render_teams():
           <div class="art">{art}</div>
         </div>
 ''' for title, text, art in t["features"])
-    included = "".join(f"<li>{esc(item)}</li>" for item in t["included"])
+    included = "".join(f"<li><b>{esc(name)}.</b> {esc(text)}</li>" for name, text in t["included"])
+    explain = "".join(f"<div><h3>{esc(title)}</h3><p>{esc(text)}</p></div>" for title, text in t["explain"])
     faqs = "".join(f'          <details><summary>{esc(q)}</summary><p>{a}</p></details>\n' for q, a in t["faqs"])
     body = f'''{head(t["title"], t["description"], "/teams")}{nav()}  <main>
     <div class="wrap sub-hero">
@@ -476,14 +477,17 @@ def render_teams():
         <div class="section-head center"><h2>One price per Mac.</h2></div>
         <div class="price-card">
           <div class="amount">$5 <small>per Mac per month, billed yearly</small></div>
-          <p style="color:var(--muted);margin:6px 0 0">$60 per Mac per year. Five Macs minimum. Midnight Oil itself stays free for everyone.</p>
-          <ul>{included}</ul>
+          <p style="color:var(--muted);margin:6px 0 0">$60 per Mac per year, for 5 to 1,000 Macs. Midnight Oil itself stays free for everyone.</p>
+          {"" if SALES_OPEN else '<p class="price-note"><b>Not on sale yet.</b> Everything below already ships in the app; checkout opens at launch.</p>'}
+          <h3 class="price-label">Every seat includes</h3>
+          <ul class="included">{included}</ul>
           <form class="seat-row" action="{CHECKOUT if SALES_OPEN else "#pricing"}" method="get">
             <label>Macs <input id="seats" name="seats" type="number" min="5" max="1000" value="10"></label>
             <span class="total" id="total">$600/yr</span>
             {'<button class="pill" type="submit">Buy for your team</button>' if SALES_OPEN else '<span class="pill soon" aria-disabled="true">Coming soon</span>'}
           </form>
         </div>
+        <div class="price-explain">{explain}</div>
       </div>
     </section>
     <section class="tight" id="faq">
