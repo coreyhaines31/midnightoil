@@ -1,6 +1,7 @@
 import AppKit
 import MidnightOilCore
 import PanelKit
+import ServiceManagement
 import SwiftUI
 
 /// Owns the menu bar icon. It stays a plain `NSStatusItem` with an `autosaveName`
@@ -103,6 +104,8 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             menu.addItem(next)
             menu.addItem(.separator())
         }
+        // The session card carries this switch while a session runs.
+        if sessions.session == nil { addLidDefaultItem(to: menu) }
         if sessions.session?.offersKeepAwakeIndefinitely ?? true {
             menu.addItem(startItem("Keep Awake Indefinitely", end: .indefinite, keyEquivalent: "i")
                 .withToolTip(Help.Menu.indefinitely))
@@ -191,20 +194,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             sessions.setStaysAwakeWithLidClosed(!session.staysAwakeWithLidClosed)
             return
         }
-        let alert = NSAlert()
-        alert.messageText = "Install the Closed-Lid Helper?"
-        alert.informativeText = """
-            macOS sleeps a laptop when its lid closes, no matter what apps ask. \
-            \(Brand.name) needs a small helper, approved once in System Settings › Login Items, \
-            to turn that off during a session. Sleep is restored as soon as the session ends \
-            or \(Brand.name) quits.
-            """
-        alert.addButton(withTitle: "Install Helper")
-        alert.addButton(withTitle: "Cancel")
-        NSApp.activate()
-        if alert.runModal() == .alertFirstButtonReturn {
-            sessions.helper.install()
-        }
+        offerHelperInstall()
     }
 
     private func untilItems() -> [NSMenuItem] {
@@ -286,6 +276,62 @@ private extension NSMenuItem {
     func withToolTip(_ text: String) -> NSMenuItem {
         toolTip = text
         return self
+    }
+}
+
+// Closed-lid mode in the idle menu, and installing its helper.
+extension StatusItemController {
+    /// The same setting as Settings › Closed Lid, for sessions started by hand.
+    /// Left out on Macs without a lid or where an organization switched closed-lid mode off.
+    fileprivate func addLidDefaultItem(to menu: NSMenu) {
+        guard LidState.hasLid, !sessions.policy().disallowsClosedLid else { return }
+        let item = ClosureMenuItem("Stay Awake With Lid Closed by Default") { [weak self] in
+            self?.toggleLidDefault()
+        }
+        item.state = Preferences.staysAwakeWithLidClosed ? .on : .off
+        if ManagedSettings.isForced([Preferences.Key.staysAwakeWithLidClosed]) {
+            item.action = nil
+            item.isEnabled = false
+            item.toolTip = Help.managedSetting
+        } else {
+            item.toolTip = Help.Menu.staysAwakeWithLidClosedByDefault
+        }
+        menu.addItem(item)
+        menu.addItem(.separator())
+    }
+
+    /// Turning it off always works; turning it on needs the helper.
+    private func toggleLidDefault() {
+        let key = Preferences.Key.staysAwakeWithLidClosed
+        guard !Preferences.staysAwakeWithLidClosed else {
+            UserDefaults.standard.set(false, forKey: key)
+            return
+        }
+        switch sessions.helper.status {
+        case .installed:
+            UserDefaults.standard.set(true, forKey: key)
+        case .needsApproval:
+            SMAppService.openSystemSettingsLoginItems()
+        case .notInstalled:
+            offerHelperInstall()
+        }
+    }
+
+    fileprivate func offerHelperInstall() {
+        let alert = NSAlert()
+        alert.messageText = "Install the Closed-Lid Helper?"
+        alert.informativeText = """
+            macOS sleeps a laptop when its lid closes, no matter what apps ask. \
+            \(Brand.name) needs a small helper, approved once in System Settings › Login Items, \
+            to turn that off during a session. Sleep is restored as soon as the session ends \
+            or \(Brand.name) quits.
+            """
+        alert.addButton(withTitle: "Install Helper")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate()
+        if alert.runModal() == .alertFirstButtonReturn {
+            sessions.helper.install()
+        }
     }
 }
 
