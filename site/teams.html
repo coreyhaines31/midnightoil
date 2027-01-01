@@ -188,26 +188,28 @@
         <div class="section-head center"><h2>One price per Mac.</h2></div>
         <div class="price-card">
           <div class="amount">$5 <small>per Mac per month, billed yearly</small></div>
-          <p style="color:var(--muted);margin:6px 0 0">$60 per Mac per year. Five Macs minimum. Midnight Oil itself stays free for everyone.</p>
-          <ul><li>Managed settings and the license key in one configuration profile</li><li>Policies: closed-lid off, session time limit, battery floor</li><li>Fleet dashboard with seats, status, and battery</li><li>Signed session webhook, with Slack formatting built in</li><li>Admins for your team, and email support</li></ul>
+          <p style="color:var(--muted);margin:6px 0 0">$60 per Mac per year, for 5 to 1,000 Macs. Midnight Oil itself stays free for everyone.</p>
+          <p class="price-note"><b>Not on sale yet.</b> Everything below already ships in the app; checkout opens at launch.</p>
+          <h3 class="price-label">Every seat includes</h3>
+          <ul class="included"><li><b>Policies.</b> Turn off closed-lid mode, cap sessions people start by hand at 1 to 168 hours, and set a battery floor of 1 to 99% that overrides any lower personal setting. Schedules and triggers still end on their own terms.</li><li><b>Fleet dashboard.</b> Every Mac’s status: awake or not, why, until when, and its battery. Macs report every 5 minutes and when a session starts or ends; one that’s silent for 15 minutes shows as offline.</li><li><b>Session webhook.</b> Each Mac posts session starts and ends to your HTTPS URL, signed with HMAC-SHA256 and retried on network and server errors. Slack URLs get readable messages.</li><li><b>Profile builder.</b> One .mobileconfig with your license key, policies, reporting, webhook, and three settings to lock on or off: display sleep, staying awake at launch, and ending sessions when unplugged.</li><li><b>License key.</b> Checked on the Mac with no server involved. Emailed to your admins, passed to reporting Macs on renewal, and rotatable if a profile leaks.</li><li><b>Admins.</b> Invite as many as you need by email. Every admin can deploy, see the fleet, and manage billing.</li></ul>
           <form class="seat-row" action="#pricing" method="get">
             <label>Macs <input id="seats" name="seats" type="number" min="5" max="1000" value="10"></label>
             <span class="total" id="total">$600/yr</span>
             <span class="pill soon" aria-disabled="true">Coming soon</span>
           </form>
         </div>
+        <div class="price-explain"><div><h3>A seat is a Mac, not a person.</h3><p>Buy one for every Mac that uses your license key. The Fleet page counts Macs that reported in the last 30 days, so a retired Mac drops off on its own, or right away when you remove it.</p></div><div><h3>No usage charges.</h3><p>Sessions, reports, webhook deliveries, and admins aren’t metered. You pay $60 a year for each seat and nothing else.</p></div><div><h3>Going over doesn’t cut anything off.</h3><p>If more Macs report than you pay for, the Fleet page says so and everything keeps working. Add seats from Billing when it suits you; Stripe prorates the change.</p></div><div><h3>The app itself stays free.</h3><p>Midnight Oil is free at home and at work, and your MDM can lock any of its settings without Teams. Teams adds the policies, fleet dashboard, webhook, and profile builder.</p></div></div>
       </div>
     </section>
     <section class="tight" id="faq">
       <div class="wrap">
         <div class="section-head center"><h2>Questions</h2></div>
         <div class="faq">
-          <details><summary>Do the people at my company need Teams to use Midnight Oil?</summary><p>No. Midnight Oil is free for everyone, at home or at work. Teams is for organizations that want to deploy it, lock its settings, and see their fleet.</p></details>
+          <details><summary>Do the people at my company need Teams to use Midnight Oil?</summary><p>No. Midnight Oil is free for everyone, at home or at work. Teams is for organizations that want to set policies for it, see their fleet, and get session events.</p></details>
           <details><summary>What does a Mac send, and to whom?</summary><p>Only a daily update check, unless your organization turns on fleet reporting or a webhook. Then a Mac sends session status (awake or not, why, until when) to the Teams dashboard or your URL, plus its battery to the dashboard. Midnight Oil never reads the computer’s name, user names, files, or what apps are doing. The full list is on the <a href="/docs/teams/privacy">privacy page</a>.</p></details>
           <details><summary>Does the license key need an internet connection?</summary><p>No. Keys are signed and checked on the Mac itself. Macs that report to the dashboard pick up renewed keys on their own; others get them in your next profile.</p></details>
-          <details><summary>What happens if the subscription lapses?</summary><p>Keys stay valid for 30 days past the last paid period. After that, policies, reporting, and the webhook turn off, and Midnight Oil keeps working as the free app. Settings your profile locks stay locked until you remove or change the profile; that part is macOS.</p></details>
+          <details><summary>What happens if a payment fails or the subscription lapses?</summary><p>If a renewal payment fails, your admins get an email and Macs keep working while Stripe retries the card. Keys stay valid for 30 days past the last paid period. After that, policies, reporting, and the webhook turn off, and Midnight Oil keeps working as the free app. Settings your profile locks stay locked until you remove or change the profile; that part is macOS.</p></details>
           <details><summary>Which MDMs does it work with?</summary><p>Any MDM that deploys configuration profiles: Jamf Pro, Kandji, Microsoft Intune, Mosyle, Addigy, JumpCloud, and others. You can also install the profile by hand for a few Macs. See the <a href="/docs/teams/deploy">deployment guide</a>.</p></details>
-          <details><summary>What if more Macs report than I paid for?</summary><p>Nothing stops working. The dashboard shows the overage so you can add seats when it suits you. Seats change anytime from Billing, prorated.</p></details>
         </div>
       </div>
     </section>
