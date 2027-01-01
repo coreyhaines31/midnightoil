@@ -433,6 +433,18 @@ div.openmenu { font-size: clamp(7px, .86vw, 13px); box-shadow: none; border-radi
 .seat-row input { width: 92px; font: inherit; font-size: 17px; padding: 8px 10px; border: 1px solid var(--bx-rule); border-radius: 5px; background: var(--bx-field); color: var(--bx-ink); }
 .seat-row .pill.soon { background: var(--bx-muted); cursor: default; }
 .seat-row .total { font: 600 24px var(--bx-display); font-variant-numeric: tabular-nums; }
+.price-note { margin: 16px 0 0; padding: 10px 14px; border-radius: 6px; background: var(--bx-field); border: 1px solid var(--bx-rule); font-size: 15px; color: var(--bx-ink2); }
+.price-note b { color: var(--bx-ink); }
+.price-card .price-label { margin: 22px 0 0; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted); }
+.price-card ul.included { list-style: none; padding: 0; line-height: 1.5; margin: 12px 0 16px; }
+.price-card ul.included li { font-size: 15px; padding: 9px 0; border-top: 1px solid var(--bx-rule); }
+.price-card ul.included li:first-child { border-top: 0; padding-top: 2px; }
+.price-card ul.included b { color: var(--bx-ink); font-weight: 600; }
+.price-explain { max-width: 900px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.price-explain > div { background: var(--bx-card); border: 1px solid var(--bx-rule); border-radius: 10px; padding: 20px 22px; }
+.price-explain h3 { margin: 0 0 6px; font: 600 19px/1.25 var(--bx-display); }
+.price-explain p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--bx-ink2); }
+@media (max-width: 720px) { .price-explain { grid-template-columns: 1fr; } .price-card { padding: 22px; } }
 .teams-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 56px 0; border-top: 1px solid var(--bx-rule); }
 .teams-feature:first-of-type { border-top: 0; }
 .teams-feature h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 12px; }
